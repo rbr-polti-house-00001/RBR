@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Product Details &amp; Order | RBR POLTI HOUSE</title>
+  <meta name="description" content="View product details, apply voucher codes, and place your order online at RBR POLTI HOUSE.">
+  <meta name="theme-color" content="#15803d">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body class="customer-page product-page" data-page="product" data-fallback-image="images/placeholder-product.png">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <!-- Brand Logo & Name -->
+      <div class="header-brand">
+        <a href="index.html" class="brand-link" aria-label="RBR POLTI HOUSE Home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="#15803D"/>
+              <path d="M20 8L9 17.5V31H16.5V23.5H23.5V31H31V17.5L20 8Z" fill="#FFFFFF"/>
+              <circle cx="20" cy="17.5" r="2.5" fill="#16A34A"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong class="brand-name">RBR POLTI HOUSE</strong>
+            <span class="brand-tagline">Fresh &amp; Trusted Store</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link" id="navHomeBtn">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="index.html#products-section" class="nav-link" id="navProductsBtn">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span>Products</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#footer-contact" class="nav-link" id="navContactBtn">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>Contact</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Cart & Mobile Menu -->
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm header-back-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Store Home</span>
+        </a>
+
+        <button type="button" class="cart-trigger-btn" id="cartToggleBtn" aria-label="Open shopping cart" aria-controls="cartDrawer" aria-expanded="false">
+          <svg class="cart-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cartCount" aria-live="polite">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-controls="primaryNav" aria-expanded="false">
+          <svg class="menu-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content" class="product-page-main">
+    <div class="container">
+
+      <!-- Breadcrumb & Back Navigation -->
+      <div class="page-top-bar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li><a href="index.html">Home</a></li>
+            <li><span id="breadcrumbCategory">Products</span></li>
+            <li aria-current="page"><span id="breadcrumbProductName">Loading...</span></li>
+          </ol>
+        </nav>
+        <a href="index.html" class="btn btn-outline btn-sm back-home-btn" id="backToHomeBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Home</span>
+        </a>
+      </div>
+
+      <!-- ==================== LOADING INDICATOR ==================== -->
+      <section id="productLoadingState" class="product-loading-state" aria-live="polite" aria-label="Loading product details">
+        <div class="product-detail-skeleton">
+          <div class="skeleton-gallery"></div>
+          <div class="skeleton-info">
+            <div class="skeleton-line skeleton-pill"></div>
+            <div class="skeleton-line skeleton-heading"></div>
+            <div class="skeleton-line skeleton-price"></div>
+            <div class="skeleton-line skeleton-text"></div>
+            <div class="skeleton-line skeleton-text"></div>
+            <div class="skeleton-line skeleton-btn"></div>
+          </div>
+        </div>
+        <p class="loading-caption">Loading product details from RBR POLTI HOUSE...</p>
+      </section>
+
+      <!-- ==================== PRODUCT ERROR STATE ==================== -->
+      <section id="productErrorState" class="state-box error-state hidden" role="alert">
+        <div class="state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h1 class="state-title">Unable to Load Product</h1>
+        <p id="productErrorMessage" class="state-description">There was a problem connecting to the store database. Please try again.</p>
+        <div class="state-actions">
+          <button type="button" id="retryProductLoadBtn" class="btn btn-primary">Retry</button>
+          <a href="index.html" class="btn btn-outline">Back to Home</a>
+        </div>
+      </section>
+
+      <!-- ==================== PRODUCT NOT FOUND / UNAVAILABLE STATE ==================== -->
+      <section id="productUnavailableState" class="state-box unavailable-state hidden" role="status" aria-live="polite">
+        <div class="state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <h1 id="unavailableTitle" class="state-title">Product Unavailable</h1>
+        <p id="unavailableMessage" class="state-description">
+          Sorry, this product is currently unavailable, unpublished, or does not exist in our catalog. Please explore other available products on our homepage.
+        </p>
+        <div class="state-actions">
+          <a href="index.html" class="btn btn-primary">Back to Home</a>
+          <a href="index.html#products-section" class="btn btn-outline">Browse Available Products</a>
+        </div>
+      </section>
+
+      <!-- ==================== PRODUCT DETAILS SECTION ==================== -->
+      <section id="productDetailsSection" class="product-details-section hidden" aria-labelledby="productName">
+        <div class="product-details-card">
+          <!-- Left: Large Product Image -->
+          <div class="product-gallery">
+            <div class="product-main-image-wrap">
+              <img
+                src="images/placeholder-product.png"
+                alt="Product image"
+                id="productImage"
+                class="product-detail-image"
+                decoding="async"
+              >
+              <div class="product-detail-badges">
+                <span id="productDiscountBadge" class="badge badge-discount hidden"></span>
+                <span id="productStockBadge" class="badge badge-stock"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Product Information & Purchase Controls -->
+          <div class="product-info-panel">
+            <div class="product-meta-top">
+              <span id="productCategory" class="product-category-pill"></span>
+              <span id="productIdBadge" class="product-id-tag"></span>
+            </div>
+
+            <h1 id="productName" class="product-detail-title"></h1>
+
+            <!-- Pricing Display (BDT ৳) -->
+            <div class="product-detail-pricing" aria-label="Product pricing">
+              <span id="productSalePrice" class="detail-sale-price hidden"></span>
+              <span id="productRegularPrice" class="detail-regular-price"></span>
+              <span id="productSavingsBadge" class="detail-savings-badge hidden"></span>
+            </div>
+
+            <!-- Stock Availability -->
+            <div class="stock-indicator-bar" id="stockIndicatorBar">
+              <span class="stock-dot" aria-hidden="true"></span>
+              <span id="productStockStatus" class="stock-status-text">Checking availability...</span>
+              <span class="stock-count-wrap">(<strong id="availableStockCount">0</strong> available)</span>
+            </div>
+
+            <!-- Product Description -->
+            <div class="product-description-box">
+              <h2 class="description-heading">Product Description</h2>
+              <p id="productDescription" class="product-description-text"></p>
+            </div>
+
+            <!-- Quantity Selector & Total Calculation -->
+            <div class="purchase-calculator-box">
+              <div class="quantity-control-group">
+                <label for="productQuantity" class="control-label">Select Quantity</label>
+                <div class="quantity-selector" role="group" aria-label="Quantity selector">
+                  <button type="button" id="qtyDecreaseBtn" class="qty-btn" aria-label="Decrease quantity">-</button>
+                  <input
+                    type="number"
+                    id="productQuantity"
+                    class="qty-input"
+                    value="1"
+                    min="1"
+                    inputmode="numeric"
+                    aria-label="Product quantity"
+                  >
+                  <button type="button" id="qtyIncreaseBtn" class="qty-btn" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+
+              <div class="live-total-box" aria-live="polite">
+                <div class="live-total-meta">
+                  <span>Unit Price: <strong id="unitPriceDisplay">&#2547;0</strong></span>
+                  <span>Qty: <strong id="selectedQtyDisplay">1</strong></span>
+                </div>
+                <div class="live-total-row">
+                  <span class="live-total-label">Total Price</span>
+                  <strong id="calculatedTotalDisplay" class="live-total-amount">&#2547;0</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Actions -->
+            <div class="product-detail-actions">
+              <button type="button" id="buyNowBtn" class="btn btn-primary btn-lg buy-now-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>Buy Now</span>
+              </button>
+
+              <button type="button" id="addToCartDetailBtn" class="btn btn-outline btn-lg add-cart-detail-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span>Add to Cart</span>
+              </button>
+
+              <a href="index.html" class="btn btn-secondary btn-lg back-home-secondary-btn">
+                Back to Home
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ORDER FORM & SUMMARY SECTION (SHOWN ON BUY NOW) ==================== -->
+      <section id="orderSection" class="order-section hidden" aria-labelledby="orderSectionHeading" aria-hidden="true">
+        <div class="order-section-header">
+          <div>
+            <span class="section-eyebrow">Fast &amp; Secure Order</span>
+            <h2 id="orderSectionHeading" class="section-title">Complete Your Order</h2>
+            <p class="section-subtitle">Fill in your delivery details in Barisal, apply a voucher code if you have one, and choose how you want to confirm.</p>
+          </div>
+        </div>
+
+        <div class="order-layout-grid">
+          <!-- Left Column: Customer Order Form -->
+          <div class="order-form-card">
+            <form id="orderForm" class="order-form" novalidate>
+              <h3 class="form-card-title">Customer &amp; Delivery Information</h3>
+
+              <div class="form-grid">
+                <!-- 1. Full Name -->
+                <div class="form-group">
+                  <label for="customerName" class="form-label">
+                    Full Name <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                  >
+                  <p class="field-error hidden" id="customerNameError"></p>
+                </div>
+
+                <!-- 2. Mobile Number -->
+                <div class="form-group">
+                  <label for="customerPhone" class="form-label">
+                    Mobile Number (Bangladesh) <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="customerPhone"
+                    name="customerPhone"
+                    class="form-control"
+                    placeholder="01XXXXXXXXX"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    maxlength="14"
+                    required
+                  >
+                  <small class="field-hint">Enter an active 11-digit Bangladesh number (e.g., 017XXXXXXXX).</small>
+                  <p class="field-error hidden" id="customerPhoneError"></p>
+                </div>
+
+                <!-- 3. Barisal Area / Location -->
+                <div class="form-group">
+                  <label for="customerArea" class="form-label">
+                    Barisal Area / Location <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="customerArea"
+                    name="customerArea"
+                    class="form-control"
+                    placeholder="e.g., Notun Bazar, Sadar Road, Rupatoli, Nathullabad"
+                    autocomplete="street-address"
+                    required
+                  >
+                  <p class="field-error hidden" id="customerAreaError"></p>
+                </div>
+
+                <!-- 4. Distance from Notun Bazar -->
+                <div class="form-group">
+                  <label for="distanceFromNotunBazar" class="form-label">
+                    Distance from Notun Bazar <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="distanceFromNotunBazar"
+                    name="distanceFromNotunBazar"
+                    class="form-control"
+                    placeholder="How far from Notun Bazar? (e.g., 1 km / 10 mins)"
+                    required
+                  >
+                  <small class="field-hint">Please mention approximate distance or travel time from Notun Bazar, Barisal.</small>
+                  <p class="field-error hidden" id="distanceError"></p>
+                </div>
+
+                <!-- 5. Quantity -->
+                <div class="form-group">
+                  <label for="orderQuantity" class="form-label">
+                    Quantity <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <div class="quantity-selector order-qty-selector">
+                    <button type="button" id="orderQtyDecreaseBtn" class="qty-btn" aria-label="Decrease order quantity">-</button>
+                    <input
+                      type="number"
+                      id="orderQuantity"
+                      name="quantity"
+                      class="qty-input"
+                      value="1"
+                      min="1"
+                      inputmode="numeric"
+                      required
+                    >
+                    <button type="button" id="orderQtyIncreaseBtn" class="qty-btn" aria-label="Increase order quantity">+</button>
+                  </div>
+                  <small class="field-hint">Maximum available stock: <strong id="orderMaxStockHint">0</strong></small>
+                  <p class="field-error hidden" id="orderQuantityError"></p>
+                </div>
+
+                <!-- 6. Voucher Code (Optional) -->
+                <div class="form-group form-group-full">
+                  <label for="voucherCodeInput" class="form-label">
+                    Voucher Code <span class="optional-tag">(Optional)</span>
+                  </label>
+                  <div class="voucher-input-group">
+                    <input
+                      type="text"
+                      id="voucherCodeInput"
+                      name="voucherCode"
+                      class="form-control voucher-input"
+                      placeholder="Enter voucher code (e.g., RBR100)"
+                      autocomplete="off"
+                    >
+                    <button type="button" id="applyVoucherBtn" class="btn btn-secondary apply-voucher-btn">
+                      Apply Voucher
+                    </button>
+                    <button type="button" id="removeVoucherBtn" class="btn btn-outline remove-voucher-btn hidden">
+                      Remove
+                    </button>
+                  </div>
+                  <div id="voucherStatusMessage" class="voucher-status hidden" role="status" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <!-- Form Error Banner -->
+              <div id="orderFormError" class="form-alert form-alert-error hidden" role="alert"></div>
+
+              <!-- Submission Loading Indicator -->
+              <div id="orderSubmittingIndicator" class="order-submitting-bar hidden" aria-live="polite">
+                <span class="spinner-sm" aria-hidden="true"></span>
+                <span>Verifying stock, pricing, and saving your order securely...</span>
+              </div>
+
+              <!-- Order Confirmation Options -->
+              <div class="order-confirmation-options">
+                <p class="confirmation-options-heading">Choose Confirmation Method</p>
+                <div class="confirmation-buttons-grid">
+                  <!-- Option A: Call Confirm Order -->
+                  <button type="button" id="callConfirmOrderBtn" class="btn btn-primary btn-lg btn-order-call">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>CALL CONFIRM ORDER</span>
+                  </button>
+
+                  <!-- Option B: Order Through WhatsApp -->
+                  <button type="button" id="whatsappOrderBtn" class="btn btn-whatsapp btn-lg btn-order-whatsapp">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.41zM12.07 21.82h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.88 9.88 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.44 9.86-9.84 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                    </svg>
+                    <span>ORDER THROUGH WHATSAPP</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <aside class="order-summary-card" id="orderSummaryCard" aria-labelledby="orderSummaryHeading">
+            <h3 id="orderSummaryHeading" class="summary-card-title">Order Summary</h3>
+
+            <div class="summary-product-row">
+              <img
+                src="images/placeholder-product.png"
+                alt="Selected product"
+                id="summaryProductImage"
+                class="summary-product-image"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="summary-product-info">
+                <h4 id="summaryProductName" class="summary-product-name"></h4>
+                <p class="summary-product-meta">
+                  Qty: <strong id="summaryQuantity">1</strong> &times; <strong id="summaryUnitPrice">&#2547;0</strong>
+                </p>
+              </div>
+            </div>
+
+            <dl class="summary-breakdown">
+              <div class="summary-line">
+                <dt>Unit Price</dt>
+                <dd id="summaryUnitPriceRow">&#2547;0</dd>
+              </div>
+              <div class="summary-line">
+                <dt>Quantity</dt>
+                <dd id="summaryQuantityRow">1</dd>
+              </div>
+              <div class="summary-line">
+                <dt>Subtotal</dt>
+                <dd id="summarySubtotal">&#2547;0</dd>
+              </div>
+              <div class="summary-line summary-discount-line hidden" id="summaryDiscountRow">
+                <dt>
+                  Voucher Discount
+                  <span class="summary-voucher-tag" id="summaryVoucherCode"></span>
+                </dt>
+                <dd id="summaryDiscount" class="discount-value">-&#2547;0</dd>
+              </div>
+              <div class="summary-line summary-total-line">
+                <dt>Final Total</dt>
+                <dd id="summaryFinalTotal" class="final-total-value">&#2547;0</dd>
+              </div>
+            </dl>
+
+            <div class="summary-safety-note">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>All prices and voucher discounts are verified directly against live store records before confirmation.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== ORDER CONFIRMATION POPUP MODAL ==================== -->
+  <div id="orderModalOverlay" class="modal-overlay hidden" aria-hidden="true"></div>
+
+  <div
+    id="orderSuccessModal"
+    class="order-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="orderModalTitle"
+    aria-hidden="true"
+  >
+    <div class="order-modal-content">
+      <div class="order-modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+
+      <h2 id="orderModalTitle" class="order-modal-title">Order Request Received</h2>
+
+      <p id="orderModalMessage" class="order-modal-message">
+        Thank You! Your order request has been received successfully. Our team will call you shortly to confirm your order.
+      </p>
+
+      <div class="order-id-box">
+        <span class="order-id-label">Your Order ID</span>
+        <strong id="confirmedOrderId" class="order-id-value"></strong>
+      </div>
+
+      <div id="confirmedOrderSummary" class="confirmed-order-details"></div>
+
+      <!-- Fallback Notice when WhatsApp popup is blocked or ADMIN_WHATSAPP is empty -->
+      <div id="whatsappFallbackBox" class="whatsapp-fallback-box hidden" role="status">
+        <p id="whatsappFallbackMessage" class="whatsapp-fallback-text"></p>
+        <a
+          href="https://wa.me/"
+          id="manualWhatsappLink"
+          class="btn btn-whatsapp btn-sm hidden"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open WhatsApp Message
+        </a>
+      </div>
+
+      <div class="order-modal-actions">
+        <a href="index.html" class="btn btn-primary">Back to Home</a>
+        <button type="button" id="closeOrderModalBtn" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHOPPING CART DRAWER (SHARED WITH INDEX) ==================== -->
+  <div id="cartOverlay" class="cart-overlay hidden" aria-hidden="true"></div>
+
+  <aside
+    id="cartDrawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title-wrap">
+        <h2 id="cartDrawerTitle" class="cart-drawer-title">Your Shopping Cart</h2>
+        <span class="cart-drawer-count" id="cartDrawerItemCount">0 items</span>
+      </div>
+      <button type="button" id="closeCartBtn" class="cart-close-btn" aria-label="Close shopping cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div id="cartEmptyState" class="cart-empty-state">
+        <div class="cart-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <h3>Your cart is empty</h3>
+        <p>Add products from RBR POLTI HOUSE to keep track of items you want to order.</p>
+        <a href="index.html#products-section" id="cartBrowseBtn" class="btn btn-primary">Browse Products</a>
+      </div>
+
+      <ul id="cartItemsList" class="cart-items-list" aria-live="polite"></ul>
+    </div>
+
+    <div class="cart-drawer-footer hidden" id="cartDrawerFooter">
+      <div class="cart-subtotal-row">
+        <span class="cart-subtotal-label">Subtotal</span>
+        <strong class="cart-subtotal-value" id="cartSubtotal">&#2547;0</strong>
+      </div>
+      <p class="cart-order-note">
+        Select any item above to review full details and complete your order on its product page.
+      </p>
+      <div class="cart-footer-actions">
+        <button type="button" id="clearCartBtn" class="btn btn-outline">Clear Cart</button>
+        <a href="index.html#products-section" id="cartProceedProductBtn" class="btn btn-primary">Browse More</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" id="footer-contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <div class="footer-brand">
+            <span class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="8" fill="#16A34A"/>
+                <path d="M20 8L9 17.5V31H16.5V23.5H23.5V31H31V17.5L20 8Z" fill="#FFFFFF"/>
+              </svg>
+            </span>
+            <strong class="footer-brand-name">RBR POLTI HOUSE</strong>
+          </div>
+          <h3 class="footer-heading">About Us</h3>
+          <p class="footer-text">
+            RBR POLTI HOUSE is committed to delivering fresh, clean, and high-quality products with honest pricing and dependable customer service for every household in Barisal.
+          </p>
+        </div>
+
+        <div class="footer-col footer-links">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#products-section">Available Products</a></li>
+            <li><a href="index.html#featured-section">Featured Products</a></li>
+            <li><a href="index.html#discounted-section">Discounted Products</a></li>
+            <li><a href="index.html#latest-section">Latest Products</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact-info">
+          <h3 class="footer-heading">Contact Information</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span id="storeAddressText">Notun Bazar, Barisal</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span id="storePhoneText">Order confirmation via phone call</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span id="storeEmailText">support@rbrpoltihouse.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-support">
+          <h3 class="footer-heading">Customer Support</h3>
+          <p class="footer-text">
+            Have a question about your order or delivery area around Barisal? Contact our support team directly.
+          </p>
+          <a
+            href="https://wa.me/"
+            id="whatsappContactLink"
+            class="btn btn-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-whatsapp-link
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.41zM12.07 21.82h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.88 9.88 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.44 9.86-9.84 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright-text">
+          &copy; <span id="currentYear">2026</span> <strong>RBR POLTI HOUSE</strong>. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Firebase SDK (Realtime Database) & External App Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
+  <script src="js/firebase.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
