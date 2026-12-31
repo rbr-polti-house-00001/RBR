@@ -1,722 +1,3667 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Product Details &amp; Order | RBR POLTI HOUSE</title>
-  <meta name="description" content="View product details, apply voucher codes, and place your order online at RBR POLTI HOUSE.">
-  <meta name="theme-color" content="#15803d">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="RBR POLTI HOUSE — Product Details, Voucher Application &amp; Order Placement in Barisal, Bangladesh." />
+  <meta name="theme-color" content="#0f5132" />
+  <title>Product Details &amp; Order | RBR POLTI HOUSE — Barisal, Bangladesh</title>
+  <style>
+    /* ==========================================================================
+       RBR POLTI HOUSE — DESIGN SYSTEM & TOKENS (CONSISTENT WITH index.html)
+       ========================================================================== */
+    :root {
+      --green-950: #052e16;
+      --green-900: #0b3b24;
+      --green-800: #0f5132;
+      --green-700: #146c43;
+      --green-600: #198754;
+      --green-500: #22c55e;
+      --green-400: #4ade80;
+      --green-200: #bbf7d0;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+      --white: #ffffff;
+      --surface-0: #ffffff;
+      --surface-50: #f8faf9;
+      --surface-100: #f1f5f3;
+      --surface-200: #e2e8e5;
 
-  <!-- External Stylesheets -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/customer.css">
+      --text-900: #0f172a;
+      --text-800: #1e293b;
+      --text-700: #334155;
+      --text-600: #475569;
+      --text-500: #64748b;
+      --text-400: #94a3b8;
+
+      --border-light: #e5ece8;
+      --border-medium: #cbd8d1;
+
+      --accent-gold: #d97706;
+      --accent-gold-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --info: #0284c7;
+      --info-bg: #e0f2fe;
+
+      --shadow-xs: 0 1px 2px rgba(5, 46, 22, 0.05);
+      --shadow-sm: 0 2px 8px rgba(5, 46, 22, 0.06);
+      --shadow-md: 0 8px 24px rgba(5, 46, 22, 0.08);
+      --shadow-lg: 0 16px 40px rgba(5, 46, 22, 0.12);
+      --shadow-xl: 0 24px 60px rgba(5, 46, 22, 0.2);
+
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-full: 9999px;
+
+      --header-height: 70px;
+      --container-max: 1240px;
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-slow: 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background-color: var(--surface-50);
+      color: var(--text-900);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 78px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--green-600);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* ==========================================================================
+       TOP BAR & STICKY HEADER
+       ========================================================================== */
+    .top-announcement {
+      background: linear-gradient(90deg, var(--green-950), var(--green-800), var(--green-950));
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .network-banner {
+      display: none;
+      background-color: var(--danger);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .network-banner.is-visible {
+      display: flex;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .header-inner {
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(25, 135, 84, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--green-950);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green-700);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .header-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--green-50);
+      border: 1px solid var(--green-200);
+      color: var(--green-800);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-back-btn:hover {
+      background-color: var(--green-700);
+      border-color: var(--green-700);
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       BREADCRUMB BAR
+       ========================================================================== */
+    .breadcrumb-bar {
+      padding: 14px 0 6px;
+    }
+
+    .breadcrumb-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-500);
+    }
+
+    .breadcrumb-nav a {
+      color: var(--green-700);
+      font-weight: 600;
+    }
+
+    .breadcrumb-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-current {
+      color: var(--text-800);
+      font-weight: 700;
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       LOADING SKELETON & UNAVAILABLE STATE
+       ========================================================================== */
+    .loading-shell {
+      padding: 20px 0 40px;
+    }
+
+    .skeleton-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+    }
+
+    .skeleton-box {
+      background: linear-gradient(90deg, #eef3f0 25%, #f7faf8 50%, #eef3f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: var(--radius-md);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skeleton-img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+    }
+
+    .skeleton-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skeleton-line {
+      height: 16px;
+    }
+
+    .state-card {
+      margin: 24px 0 48px;
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 48px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .state-icon-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .state-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-900);
+    }
+
+    .state-desc {
+      font-size: 15px;
+      color: var(--text-600);
+      max-width: 480px;
+    }
+
+    .state-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn-primary-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(25, 135, 84, 0.25);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-primary-solid:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(25, 135, 84, 0.34);
+    }
+
+    .btn-primary-solid:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--white);
+      border: 1.5px solid var(--border-medium);
+      color: var(--text-800);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary-outline:hover {
+      border-color: var(--green-600);
+      color: var(--green-800);
+      background-color: var(--green-50);
+    }
+
+    /* ==========================================================================
+       PRODUCT DETAILS LAYOUT
+       ========================================================================== */
+    .product-main-section {
+      padding: 12px 0 28px;
+    }
+
+    .product-hero-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    /* Image Gallery & Zoom Preview */
+    .product-gallery-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-image-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--surface-100);
+      border: 1px solid var(--border-light);
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+    }
+
+    .product-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-image-frame:hover .product-main-img {
+      transform: scale(1.06);
+    }
+
+    .zoom-hint-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background-color: rgba(15, 23, 42, 0.72);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .image-discount-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.32);
+    }
+
+    .product-meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-50);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      color: var(--text-600);
+    }
+
+    .product-id-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: var(--green-900);
+      background-color: var(--green-100);
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      word-break: break-all;
+    }
+
+    /* Details Column */
+    .product-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .category-and-stock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background-color: var(--green-100);
+      color: var(--green-800);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stock-pill.in-stock {
+      background-color: var(--green-50);
+      color: var(--green-800);
+      border: 1px solid var(--green-200);
+    }
+
+    .stock-pill.low-stock {
+      background-color: var(--accent-gold-bg);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .stock-pill.out-stock {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .product-title {
+      font-size: clamp(22px, 3.6vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-900);
+    }
+
+    .price-showcase-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--green-50) 0%, #ffffff 100%);
+      border: 1px solid var(--green-200);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sale-price-lg {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 900;
+      color: var(--green-800);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .regular-price-lg {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-400);
+      text-decoration: line-through;
+    }
+
+    .discount-save-tag {
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background-color: var(--danger);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .product-description-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-50);
+      border: 1px solid var(--border-light);
+    }
+
+    .description-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-500);
+      margin-bottom: 6px;
+    }
+
+    .description-text {
+      font-size: 15px;
+      color: var(--text-700);
+      white-space: pre-line;
+    }
+
+    /* Quantity & Calculation Panel */
+    .quantity-calc-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background-color: var(--white);
+    }
+
+    .qty-control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .qty-label-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .qty-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-900);
+    }
+
+    .qty-sub {
+      font-size: 12px;
+      color: var(--text-500);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--surface-50);
+    }
+
+    .qty-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-900);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .qty-btn:hover:not(:disabled) {
+      background-color: var(--green-100);
+      color: var(--green-800);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .qty-input {
+      width: 58px;
+      height: 44px;
+      border: none;
+      border-inline: 1px solid var(--border-light);
+      background-color: var(--white);
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-900);
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .live-breakdown-mini {
+      border-top: 1px dashed var(--border-light);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-700);
+    }
+
+    .breakdown-row.total {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green-800);
+      padding-top: 6px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* ==========================================================================
+       VOUCHER CODE SECTION
+       ========================================================================== */
+    .voucher-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--green-50);
+      border: 1px solid var(--green-200);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .voucher-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voucher-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--green-900);
+    }
+
+    .voucher-input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voucher-input {
+      flex: 1;
+      min-width: 170px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-medium);
+      background-color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .voucher-input:focus {
+      outline: none;
+      border-color: var(--green-600);
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+    }
+
+    .btn-apply-voucher {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-apply-voucher:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-remove-voucher {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--white);
+      border: 1.5px solid var(--danger);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-remove-voucher.is-visible {
+      display: inline-flex;
+    }
+
+    .voucher-feedback {
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .voucher-feedback.is-visible {
+      display: flex;
+    }
+
+    .voucher-feedback.success {
+      background-color: var(--green-100);
+      color: var(--green-900);
+      border: 1px solid var(--green-200);
+    }
+
+    .voucher-feedback.error {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    /* Primary Product Action Row */
+    .product-primary-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-buy-now-lg {
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(25, 135, 84, 0.28);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-buy-now-lg:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(25, 135, 84, 0.36);
+    }
+
+    .btn-buy-now-lg:disabled {
+      background: var(--surface-200);
+      color: var(--text-500);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       ORDER PLACEMENT SECTION (FORM + COMPLETE SUMMARY)
+       ========================================================================== */
+    .order-section {
+      padding: 8px 0 44px;
+      display: none;
+      animation: fadeSlideDown 0.35s var(--transition-base) both;
+    }
+
+    .order-section.is-visible {
+      display: block;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .order-panel {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .panel-header {
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-700);
+      margin-bottom: 2px;
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-900);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-800);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .req-star {
+      color: var(--danger);
+    }
+
+    .form-control,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-medium);
+      background-color: var(--surface-50);
+      font-size: 15px;
+      color: var(--text-900);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--green-600);
+      background-color: var(--white);
+      box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.12);
+    }
+
+    .form-control.is-invalid,
+    .form-textarea.is-invalid {
+      border-color: var(--danger);
+      background-color: #fffafa;
+    }
+
+    .form-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-500);
+    }
+
+    .field-error {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--danger);
+      display: none;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .custom-distance-wrap {
+      display: none;
+      margin-top: 4px;
+    }
+
+    .custom-distance-wrap.is-visible {
+      display: block;
+    }
+
+    /* Order Summary Card */
+    .summary-product-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-50);
+      border: 1px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    .summary-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background-color: var(--surface-200);
+      flex-shrink: 0;
+    }
+
+    .summary-prod-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-900);
+      line-height: 1.3;
+    }
+
+    .summary-prod-id {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-500);
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .summary-key {
+      color: var(--text-500);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      color: var(--text-900);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .summary-val.placeholder {
+      color: var(--text-400);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .summary-totals-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--green-50);
+      border: 1px solid var(--green-200);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .summary-final-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1.5px solid var(--green-200);
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--green-900);
+    }
+
+    /* Confirmation Buttons (Exact 2 Options) */
+    .confirmation-options-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .confirmation-heading {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-900);
+    }
+
+    .confirmation-buttons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .btn-call-confirm {
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(15, 81, 50, 0.28);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-call-confirm:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 81, 50, 0.36);
+    }
+
+    .btn-whatsapp-confirm {
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.28);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-whatsapp-confirm:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(21, 128, 61, 0.36);
+    }
+
+    .btn-call-confirm:disabled,
+    .btn-whatsapp-confirm:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner-inline {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .security-assurance-note {
+      font-size: 12px;
+      color: var(--text-500);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background-color: var(--surface-50);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    /* ==========================================================================
+       STICKY MOBILE BUY NOW BAR
+       ========================================================================== */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 850;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-light);
+      box-shadow: 0 -6px 24px rgba(5, 46, 22, 0.1);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-price-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sticky-total-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-500);
+      text-transform: uppercase;
+    }
+
+    .sticky-total-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--green-800);
+      line-height: 1.15;
+    }
+
+    .sticky-buy-btn {
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(25, 135, 84, 0.28);
+    }
+
+    .sticky-buy-btn:disabled {
+      background: var(--surface-200);
+      color: var(--text-500);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       MODALS: IMAGE LIGHTBOX & ORDER SUCCESS POPUP
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(5, 46, 22, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-base), visibility var(--transition-base);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 500px;
+      background-color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-xl);
+      transform: translateY(16px) scale(0.96);
+      transition: transform var(--transition-base);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-100);
+      color: var(--text-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close-x:hover {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .success-icon-ring {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--green-100), var(--green-50));
+      border: 2px solid var(--green-400);
+      color: var(--green-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popScale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes popScale {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .success-modal-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--green-950);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .success-modal-message {
+      font-size: 15px;
+      color: var(--text-700);
+      text-align: center;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .order-meta-box {
+      background-color: var(--green-50);
+      border: 1px solid var(--green-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .order-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .order-id-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green-900);
+      background-color: var(--white);
+      border: 1px solid var(--green-200);
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      word-break: break-all;
+    }
+
+    .whatsapp-fallback-note {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--info-bg);
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .whatsapp-fallback-note.is-visible {
+      display: block;
+    }
+
+    .modal-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Lightbox Dialog */
+    .lightbox-dialog {
+      max-width: 780px;
+      padding: 14px;
+      background-color: var(--white);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-50);
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATIONS
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 84px;
+      right: 16px;
+      left: 16px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--green-600);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: toastIn 0.25s var(--transition-base) both;
+    }
+
+    .toast.toast-error { border-left-color: var(--danger); }
+    .toast.toast-info { border-left-color: var(--info); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--green-100);
+      color: var(--green-700);
+    }
+
+    .toast.toast-error .toast-icon {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .toast.toast-info .toast-icon {
+      background-color: var(--info-bg);
+      color: var(--info);
+    }
+
+    .toast-body { flex: 1; min-width: 0; }
+    .toast-title { font-size: 13px; font-weight: 800; color: var(--text-900); }
+    .toast-message { font-size: 12px; color: var(--text-600); margin-top: 2px; }
+    .toast-close { color: var(--text-400); padding: 2px; }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      margin-top: auto;
+      background-color: var(--green-950);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 24px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 24px;
+      }
+
+      .product-hero-card {
+        padding: 28px;
+      }
+
+      .product-primary-actions {
+        grid-template-columns: 1fr auto;
+      }
+
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .confirmation-buttons-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .order-panel {
+        padding: 28px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        text-align: left;
+      }
+
+      .toast-container {
+        left: auto;
+        right: 24px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .mobile-sticky-bar {
+        display: none;
+      }
+
+      .toast-container {
+        bottom: 24px;
+      }
+
+      .skeleton-layout {
+        grid-template-columns: 1fr 1.15fr;
+        padding: 32px;
+      }
+
+      .product-hero-card {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 36px;
+        padding: 32px;
+      }
+
+      .order-layout {
+        grid-template-columns: 1.2fr 0.85fr;
+      }
+    }
+  </style>
 </head>
-<body class="customer-page product-page" data-page="product" data-fallback-image="images/placeholder-product.png">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+<body>
+  <!-- Top Bar -->
+  <div class="top-announcement">
+    RBR POLTI HOUSE &mdash; Barisal, Bangladesh &bull; Verified Poultry &amp; Agro Products (৳)
+  </div>
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="site-header" id="siteHeader">
-    <div class="container header-container">
-      <!-- Brand Logo & Name -->
-      <div class="header-brand">
-        <a href="index.html" class="brand-link" aria-label="RBR POLTI HOUSE Home">
-          <span class="brand-logo" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="40" height="40" rx="10" fill="#15803D"/>
-              <path d="M20 8L9 17.5V31H16.5V23.5H23.5V31H31V17.5L20 8Z" fill="#FFFFFF"/>
-              <circle cx="20" cy="17.5" r="2.5" fill="#16A34A"/>
-            </svg>
-          </span>
-          <span class="brand-text">
-            <strong class="brand-name">RBR POLTI HOUSE</strong>
-            <span class="brand-tagline">Fresh &amp; Trusted Store</span>
-          </span>
-        </a>
-      </div>
+  <!-- Network Status Banner -->
+  <div id="networkBanner" class="network-banner" role="alert" aria-live="assertive">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M1 1l22 22"></path>
+      <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+      <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+      <line x1="12" y1="20" x2="12.01" y2="20"></line>
+    </svg>
+    <span>Connection lost. Please check your internet before placing an order.</span>
+  </div>
 
-      <!-- Navigation -->
-      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
-        <ul class="nav-list">
-          <li class="nav-item">
-            <a href="index.html" class="nav-link" id="navHomeBtn">
-              <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-              <span>Home</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="index.html#products-section" class="nav-link" id="navProductsBtn">
-              <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-              </svg>
-              <span>Products</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#footer-contact" class="nav-link" id="navContactBtn">
-              <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <span>Contact</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <!-- Header Cart & Mobile Menu -->
-      <div class="header-actions">
-        <a href="index.html" class="btn btn-outline btn-sm header-back-link">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="RBR POLTI HOUSE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21v-6a3 3 0 0 1 6 0v6"></path>
           </svg>
-          <span>Store Home</span>
-        </a>
+        </span>
+        <span class="brand-text-group">
+          <span class="brand-title">RBR POLTI HOUSE</span>
+          <span class="brand-subtitle">Barisal, Bangladesh</span>
+        </span>
+      </a>
 
-        <button type="button" class="cart-trigger-btn" id="cartToggleBtn" aria-label="Open shopping cart" aria-controls="cartDrawer" aria-expanded="false">
-          <svg class="cart-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span class="cart-label">Cart</span>
-          <span class="cart-badge" id="cartCount" aria-live="polite">0</span>
-        </button>
-
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-controls="primaryNav" aria-expanded="false">
-          <svg class="menu-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+      <a href="index.html" class="header-back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back to Home</span>
+      </a>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main id="main-content" class="product-page-main">
-    <div class="container">
-
-      <!-- Breadcrumb & Back Navigation -->
-      <div class="page-top-bar">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol class="breadcrumb-list">
-            <li><a href="index.html">Home</a></li>
-            <li><span id="breadcrumbCategory">Products</span></li>
-            <li aria-current="page"><span id="breadcrumbProductName">Loading...</span></li>
-          </ol>
+  <main>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumbCategory">Products</span>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumbProduct" class="breadcrumb-current">Loading...</span>
         </nav>
-        <a href="index.html" class="btn btn-outline btn-sm back-home-btn" id="backToHomeBtn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Home</span>
-        </a>
       </div>
+    </div>
 
-      <!-- ==================== LOADING INDICATOR ==================== -->
-      <section id="productLoadingState" class="product-loading-state" aria-live="polite" aria-label="Loading product details">
-        <div class="product-detail-skeleton">
-          <div class="skeleton-gallery"></div>
-          <div class="skeleton-info">
-            <div class="skeleton-line skeleton-pill"></div>
-            <div class="skeleton-line skeleton-heading"></div>
-            <div class="skeleton-line skeleton-price"></div>
-            <div class="skeleton-line skeleton-text"></div>
-            <div class="skeleton-line skeleton-text"></div>
-            <div class="skeleton-line skeleton-btn"></div>
+    <!-- Loading Skeleton State -->
+    <section id="loadingSection" class="loading-shell" aria-label="Loading product details">
+      <div class="container">
+        <div class="skeleton-layout">
+          <div class="skeleton-box skeleton-img"></div>
+          <div class="skeleton-stack">
+            <div class="skeleton-box skeleton-line" style="width:35%;"></div>
+            <div class="skeleton-box skeleton-line" style="width:82%;height:32px;"></div>
+            <div class="skeleton-box skeleton-line" style="width:45%;height:36px;"></div>
+            <div class="skeleton-box skeleton-line" style="width:100%;height:88px;"></div>
+            <div class="skeleton-box skeleton-line" style="width:100%;height:68px;"></div>
+            <div class="skeleton-box skeleton-line" style="width:100%;height:52px;"></div>
           </div>
         </div>
-        <p class="loading-caption">Loading product details from RBR POLTI HOUSE...</p>
-      </section>
+      </div>
+    </section>
 
-      <!-- ==================== PRODUCT ERROR STATE ==================== -->
-      <section id="productErrorState" class="state-box error-state hidden" role="alert">
-        <div class="state-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
+    <!-- Product Unavailable / Error State -->
+    <section id="unavailableSection" style="display:none;" aria-label="Product not available">
+      <div class="container">
+        <div class="state-card">
+          <div class="state-icon-circle" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h1 id="unavailableTitle" class="state-title">Product Not Available</h1>
+          <p id="unavailableDesc" class="state-desc">
+            This product could not be found, has been removed, or is currently unpublished.
+          </p>
+          <div class="state-actions">
+            <a href="index.html" class="btn-primary-solid">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Return to Home</span>
+            </a>
+            <button id="retryLoadBtn" type="button" class="btn-secondary-outline">Retry Loading</button>
+          </div>
         </div>
-        <h1 class="state-title">Unable to Load Product</h1>
-        <p id="productErrorMessage" class="state-description">There was a problem connecting to the store database. Please try again.</p>
-        <div class="state-actions">
-          <button type="button" id="retryProductLoadBtn" class="btn btn-primary">Retry</button>
-          <a href="index.html" class="btn btn-outline">Back to Home</a>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ==================== PRODUCT NOT FOUND / UNAVAILABLE STATE ==================== -->
-      <section id="productUnavailableState" class="state-box unavailable-state hidden" role="status" aria-live="polite">
-        <div class="state-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-            <line x1="12" y1="9" x2="12" y2="13"></line>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        </div>
-        <h1 id="unavailableTitle" class="state-title">Product Unavailable</h1>
-        <p id="unavailableMessage" class="state-description">
-          Sorry, this product is currently unavailable, unpublished, or does not exist in our catalog. Please explore other available products on our homepage.
-        </p>
-        <div class="state-actions">
-          <a href="index.html" class="btn btn-primary">Back to Home</a>
-          <a href="index.html#products-section" class="btn btn-outline">Browse Available Products</a>
-        </div>
-      </section>
+    <!-- Product Details Section -->
+    <section id="productDetailsSection" class="product-main-section" style="display:none;" aria-label="Product Details">
+      <div class="container">
+        <div class="product-hero-card">
+          <!-- Left: Image + Meta -->
+          <div class="product-gallery-col">
+            <div id="productImageFrame" class="product-image-frame" role="button" tabindex="0" aria-label="Click to zoom product image">
+              <img id="productMainImg" class="product-main-img" src="" alt="Product image" />
+              <span id="productDiscountBadge" class="image-discount-badge" style="display:none;"></span>
+              <span class="zoom-hint-badge" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                <span>Zoom Preview</span>
+              </span>
+            </div>
 
-      <!-- ==================== PRODUCT DETAILS SECTION ==================== -->
-      <section id="productDetailsSection" class="product-details-section hidden" aria-labelledby="productName">
-        <div class="product-details-card">
-          <!-- Left: Large Product Image -->
-          <div class="product-gallery">
-            <div class="product-main-image-wrap">
-              <img
-                src="images/placeholder-product.png"
-                alt="Product image"
-                id="productImage"
-                class="product-detail-image"
-                decoding="async"
-              >
-              <div class="product-detail-badges">
-                <span id="productDiscountBadge" class="badge badge-discount hidden"></span>
-                <span id="productStockBadge" class="badge badge-stock"></span>
-              </div>
+            <div class="product-meta-strip">
+              <span>Product ID: <span id="productIdBadge" class="product-id-chip">--</span></span>
+              <span>Store: <strong>RBR POLTI HOUSE, Barisal</strong></span>
             </div>
           </div>
 
-          <!-- Right: Product Information & Purchase Controls -->
-          <div class="product-info-panel">
-            <div class="product-meta-top">
-              <span id="productCategory" class="product-category-pill"></span>
-              <span id="productIdBadge" class="product-id-tag"></span>
+          <!-- Right: Details, Quantity, Voucher, Buy Now -->
+          <div class="product-info-col">
+            <div class="category-and-stock-row">
+              <span id="productCategoryBadge" class="category-pill">Category</span>
+              <span id="productStockBadge" class="stock-pill in-stock">In Stock</span>
             </div>
 
-            <h1 id="productName" class="product-detail-title"></h1>
+            <h1 id="productTitleHeading" class="product-title">Product Name</h1>
 
-            <!-- Pricing Display (BDT ৳) -->
-            <div class="product-detail-pricing" aria-label="Product pricing">
-              <span id="productSalePrice" class="detail-sale-price hidden"></span>
-              <span id="productRegularPrice" class="detail-regular-price"></span>
-              <span id="productSavingsBadge" class="detail-savings-badge hidden"></span>
+            <div class="price-showcase-card">
+              <span id="productSalePrice" class="sale-price-lg">৳0</span>
+              <span id="productRegularPrice" class="regular-price-lg" style="display:none;">৳0</span>
+              <span id="productDiscountPill" class="discount-save-tag" style="display:none;">0% OFF</span>
             </div>
 
-            <!-- Stock Availability -->
-            <div class="stock-indicator-bar" id="stockIndicatorBar">
-              <span class="stock-dot" aria-hidden="true"></span>
-              <span id="productStockStatus" class="stock-status-text">Checking availability...</span>
-              <span class="stock-count-wrap">(<strong id="availableStockCount">0</strong> available)</span>
-            </div>
-
-            <!-- Product Description -->
             <div class="product-description-box">
-              <h2 class="description-heading">Product Description</h2>
-              <p id="productDescription" class="product-description-text"></p>
+              <div class="description-label">Product Description</div>
+              <p id="productDescriptionText" class="description-text"></p>
             </div>
 
-            <!-- Quantity Selector & Total Calculation -->
-            <div class="purchase-calculator-box">
-              <div class="quantity-control-group">
-                <label for="productQuantity" class="control-label">Select Quantity</label>
-                <div class="quantity-selector" role="group" aria-label="Quantity selector">
-                  <button type="button" id="qtyDecreaseBtn" class="qty-btn" aria-label="Decrease quantity">-</button>
-                  <input
-                    type="number"
-                    id="productQuantity"
-                    class="qty-input"
-                    value="1"
-                    min="1"
-                    inputmode="numeric"
-                    aria-label="Product quantity"
-                  >
-                  <button type="button" id="qtyIncreaseBtn" class="qty-btn" aria-label="Increase quantity">+</button>
+            <!-- Quantity & Live Calculation -->
+            <div class="quantity-calc-panel">
+              <div class="qty-control-row">
+                <div class="qty-label-group">
+                  <label for="qtyInput" class="qty-label">Order Quantity</label>
+                  <span id="qtyStockHint" class="qty-sub">Available stock: 0</span>
+                </div>
+
+                <div class="qty-stepper">
+                  <button id="qtyDecreaseBtn" class="qty-btn" type="button" aria-label="Decrease quantity">&minus;</button>
+                  <input id="qtyInput" class="qty-input" type="number" min="1" value="1" inputmode="numeric" />
+                  <button id="qtyIncreaseBtn" class="qty-btn" type="button" aria-label="Increase quantity">+</button>
                 </div>
               </div>
 
-              <div class="live-total-box" aria-live="polite">
-                <div class="live-total-meta">
-                  <span>Unit Price: <strong id="unitPriceDisplay">&#2547;0</strong></span>
-                  <span>Qty: <strong id="selectedQtyDisplay">1</strong></span>
+              <div class="live-breakdown-mini">
+                <div class="breakdown-row">
+                  <span>Unit Price &times; Quantity (<span id="calcQtyText">1</span>)</span>
+                  <strong id="calcSubtotalText">৳0</strong>
                 </div>
-                <div class="live-total-row">
-                  <span class="live-total-label">Total Price</span>
-                  <strong id="calculatedTotalDisplay" class="live-total-amount">&#2547;0</strong>
+                <div id="calcDiscountRow" class="breakdown-row" style="display:none;color:var(--green-700);">
+                  <span>Voucher Discount (<span id="calcVoucherTag">--</span>)</span>
+                  <strong id="calcDiscountText">-৳0</strong>
+                </div>
+                <div class="breakdown-row total">
+                  <span>Final Payable Amount</span>
+                  <span id="calcFinalTotalText">৳0</span>
                 </div>
               </div>
+            </div>
+
+            <!-- Voucher Code System -->
+            <div class="voucher-card">
+              <div class="voucher-header">
+                <label for="voucherCodeInput" class="voucher-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                  </svg>
+                  <span>Have a Voucher Code?</span>
+                </label>
+              </div>
+
+              <div class="voucher-input-row">
+                <input
+                  id="voucherCodeInput"
+                  class="voucher-input"
+                  type="text"
+                  placeholder="Enter code (e.g. RBR10)"
+                  autocomplete="off"
+                />
+                <button id="applyVoucherBtn" class="btn-apply-voucher" type="button">Apply Voucher</button>
+                <button id="removeVoucherBtn" class="btn-remove-voucher" type="button">Remove</button>
+              </div>
+
+              <div id="voucherFeedback" class="voucher-feedback" role="status" aria-live="polite"></div>
             </div>
 
             <!-- Primary Actions -->
-            <div class="product-detail-actions">
-              <button type="button" id="buyNowBtn" class="btn btn-primary btn-lg buy-now-btn">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                  <line x1="3" y1="6" x2="21" y2="6"></line>
-                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+            <div class="product-primary-actions">
+              <button id="buyNowRevealBtn" class="btn-buy-now-lg" type="button">
+                <span>BUY NOW &mdash; PROCEED TO ORDER</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
-                <span>Buy Now</span>
               </button>
 
-              <button type="button" id="addToCartDetailBtn" class="btn btn-outline btn-lg add-cart-detail-btn">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="9" cy="21" r="1"></circle>
-                  <circle cx="20" cy="21" r="1"></circle>
-                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              <a href="index.html" class="btn-secondary-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
-                <span>Add to Cart</span>
-              </button>
-
-              <a href="index.html" class="btn btn-secondary btn-lg back-home-secondary-btn">
-                Back to Home
+                <span>Back to Home</span>
               </a>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ==================== ORDER FORM & SUMMARY SECTION (SHOWN ON BUY NOW) ==================== -->
-      <section id="orderSection" class="order-section hidden" aria-labelledby="orderSectionHeading" aria-hidden="true">
-        <div class="order-section-header">
-          <div>
-            <span class="section-eyebrow">Fast &amp; Secure Order</span>
-            <h2 id="orderSectionHeading" class="section-title">Complete Your Order</h2>
-            <p class="section-subtitle">Fill in your delivery details in Barisal, apply a voucher code if you have one, and choose how you want to confirm.</p>
-          </div>
-        </div>
+    <!-- Order Placement Form & Complete Order Summary -->
+    <section id="orderSection" class="order-section" aria-label="Order Placement">
+      <div class="container">
+        <div class="order-layout">
+          <!-- Left: Customer Order Form -->
+          <div class="order-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-eyebrow">Step 2 &bull; Delivery &amp; Contact Information</div>
+                <h2 class="panel-title">Complete Your Order</h2>
+              </div>
+              <span class="category-pill">Barisal Delivery</span>
+            </div>
 
-        <div class="order-layout-grid">
-          <!-- Left Column: Customer Order Form -->
-          <div class="order-form-card">
-            <form id="orderForm" class="order-form" novalidate>
-              <h3 class="form-card-title">Customer &amp; Delivery Information</h3>
-
+            <form id="orderForm" novalidate>
               <div class="form-grid">
-                <!-- 1. Full Name -->
-                <div class="form-group">
-                  <label for="customerName" class="form-label">
-                    Full Name <span class="required-mark" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="customerName"
-                    name="customerName"
-                    class="form-control"
-                    placeholder="Enter your full name"
-                    autocomplete="name"
-                    required
-                  >
-                  <p class="field-error hidden" id="customerNameError"></p>
-                </div>
-
-                <!-- 2. Mobile Number -->
-                <div class="form-group">
-                  <label for="customerPhone" class="form-label">
-                    Mobile Number (Bangladesh) <span class="required-mark" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="customerPhone"
-                    name="customerPhone"
-                    class="form-control"
-                    placeholder="01XXXXXXXXX"
-                    inputmode="tel"
-                    autocomplete="tel"
-                    maxlength="14"
-                    required
-                  >
-                  <small class="field-hint">Enter an active 11-digit Bangladesh number (e.g., 017XXXXXXXX).</small>
-                  <p class="field-error hidden" id="customerPhoneError"></p>
-                </div>
-
-                <!-- 3. Barisal Area / Location -->
-                <div class="form-group">
-                  <label for="customerArea" class="form-label">
-                    Barisal Area / Location <span class="required-mark" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="customerArea"
-                    name="customerArea"
-                    class="form-control"
-                    placeholder="e.g., Notun Bazar, Sadar Road, Rupatoli, Nathullabad"
-                    autocomplete="street-address"
-                    required
-                  >
-                  <p class="field-error hidden" id="customerAreaError"></p>
-                </div>
-
-                <!-- 4. Distance from Notun Bazar -->
-                <div class="form-group">
-                  <label for="distanceFromNotunBazar" class="form-label">
-                    Distance from Notun Bazar <span class="required-mark" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="distanceFromNotunBazar"
-                    name="distanceFromNotunBazar"
-                    class="form-control"
-                    placeholder="How far from Notun Bazar? (e.g., 1 km / 10 mins)"
-                    required
-                  >
-                  <small class="field-hint">Please mention approximate distance or travel time from Notun Bazar, Barisal.</small>
-                  <p class="field-error hidden" id="distanceError"></p>
-                </div>
-
-                <!-- 5. Quantity -->
-                <div class="form-group">
-                  <label for="orderQuantity" class="form-label">
-                    Quantity <span class="required-mark" aria-hidden="true">*</span>
-                  </label>
-                  <div class="quantity-selector order-qty-selector">
-                    <button type="button" id="orderQtyDecreaseBtn" class="qty-btn" aria-label="Decrease order quantity">-</button>
+                <div class="form-grid two-col">
+                  <div class="form-field">
+                    <label for="customerNameInput" class="form-label">
+                      <span>Customer Full Name</span>
+                      <span class="req-star" aria-hidden="true">*</span>
+                    </label>
                     <input
-                      type="number"
-                      id="orderQuantity"
-                      name="quantity"
-                      class="qty-input"
-                      value="1"
-                      min="1"
-                      inputmode="numeric"
-                      required
-                    >
-                    <button type="button" id="orderQtyIncreaseBtn" class="qty-btn" aria-label="Increase order quantity">+</button>
-                  </div>
-                  <small class="field-hint">Maximum available stock: <strong id="orderMaxStockHint">0</strong></small>
-                  <p class="field-error hidden" id="orderQuantityError"></p>
-                </div>
-
-                <!-- 6. Voucher Code (Optional) -->
-                <div class="form-group form-group-full">
-                  <label for="voucherCodeInput" class="form-label">
-                    Voucher Code <span class="optional-tag">(Optional)</span>
-                  </label>
-                  <div class="voucher-input-group">
-                    <input
+                      id="customerNameInput"
+                      class="form-control"
                       type="text"
-                      id="voucherCodeInput"
-                      name="voucherCode"
-                      class="form-control voucher-input"
-                      placeholder="Enter voucher code (e.g., RBR100)"
-                      autocomplete="off"
-                    >
-                    <button type="button" id="applyVoucherBtn" class="btn btn-secondary apply-voucher-btn">
-                      Apply Voucher
-                    </button>
-                    <button type="button" id="removeVoucherBtn" class="btn btn-outline remove-voucher-btn hidden">
-                      Remove
-                    </button>
+                      placeholder="Enter your full name"
+                      autocomplete="name"
+                      required
+                    />
+                    <span id="customerNameError" class="field-error"></span>
                   </div>
-                  <div id="voucherStatusMessage" class="voucher-status hidden" role="status" aria-live="polite"></div>
+
+                  <div class="form-field">
+                    <label for="customerPhoneInput" class="form-label">
+                      <span>Mobile Number (Bangladesh)</span>
+                      <span class="req-star" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="customerPhoneInput"
+                      class="form-control"
+                      type="tel"
+                      placeholder="01XXXXXXXXX"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      required
+                    />
+                    <span class="field-hint">Format: 01XXXXXXXXX or +8801XXXXXXXXX</span>
+                    <span id="customerPhoneError" class="field-error"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid two-col">
+                  <div class="form-field">
+                    <label for="customerAreaInput" class="form-label">
+                      <span>Barisal Area / Location</span>
+                      <span class="req-star" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="customerAreaInput"
+                      class="form-control"
+                      type="text"
+                      placeholder="e.g. Notun Bazar, Nathullabad, Sadar Road"
+                      required
+                    />
+                    <span id="customerAreaError" class="field-error"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="distanceSelect" class="form-label">
+                      <span>Distance from Notun Bazar</span>
+                      <span class="req-star" aria-hidden="true">*</span>
+                    </label>
+                    <select id="distanceSelect" class="form-control" required>
+                      <option value="">Select approximate distance</option>
+                      <option value="Less than 1 km">Less than 1 km</option>
+                      <option value="1-3 km">1–3 km</option>
+                      <option value="3-5 km">3–5 km</option>
+                      <option value="5-10 km">5–10 km</option>
+                      <option value="More than 10 km">More than 10 km</option>
+                      <option value="Other">Other / Custom distance</option>
+                    </select>
+                    <div id="customDistanceWrap" class="custom-distance-wrap">
+                      <label for="customDistanceInput" class="sr-only">Custom distance from Notun Bazar</label>
+                      <input
+                        id="customDistanceInput"
+                        class="form-control"
+                        type="text"
+                        placeholder="Specify distance (e.g. 12 km / Bakergonj)"
+                      />
+                    </div>
+                    <span id="distanceError" class="field-error"></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="fullAddressInput" class="form-label">
+                    <span>Detailed Full Address</span>
+                    <span class="req-star" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="fullAddressInput"
+                    class="form-textarea"
+                    placeholder="House / Road / Bazar / Landmark details in Barisal..."
+                    required
+                  ></textarea>
+                  <span id="fullAddressError" class="field-error"></span>
                 </div>
               </div>
 
-              <!-- Form Error Banner -->
-              <div id="orderFormError" class="form-alert form-alert-error hidden" role="alert"></div>
-
-              <!-- Submission Loading Indicator -->
-              <div id="orderSubmittingIndicator" class="order-submitting-bar hidden" aria-live="polite">
-                <span class="spinner-sm" aria-hidden="true"></span>
-                <span>Verifying stock, pricing, and saving your order securely...</span>
-              </div>
-
-              <!-- Order Confirmation Options -->
-              <div class="order-confirmation-options">
-                <p class="confirmation-options-heading">Choose Confirmation Method</p>
+              <!-- Confirmation Options -->
+              <div class="confirmation-options-box">
+                <h3 class="confirmation-heading">Choose Confirmation Method to Place Order:</h3>
                 <div class="confirmation-buttons-grid">
-                  <!-- Option A: Call Confirm Order -->
-                  <button type="button" id="callConfirmOrderBtn" class="btn btn-primary btn-lg btn-order-call">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <button id="callConfirmBtn" class="btn-call-confirm" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                     </svg>
                     <span>CALL CONFIRM ORDER</span>
                   </button>
 
-                  <!-- Option B: Order Through WhatsApp -->
-                  <button type="button" id="whatsappOrderBtn" class="btn btn-whatsapp btn-lg btn-order-whatsapp">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.41zM12.07 21.82h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.88 9.88 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.44 9.86-9.84 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                  <button id="whatsappOrderBtn" class="btn-whatsapp-confirm" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                     </svg>
                     <span>ORDER THROUGH WHATSAPP</span>
                   </button>
+                </div>
+
+                <div class="security-assurance-note">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--green-700);flex-shrink:0;margin-top:2px;" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                  <span>
+                    Product price, stock availability, and voucher eligibility are automatically verified against live database records before your order is saved.
+                  </span>
                 </div>
               </div>
             </form>
           </div>
 
-          <!-- Right Column: Order Summary -->
-          <aside class="order-summary-card" id="orderSummaryCard" aria-labelledby="orderSummaryHeading">
-            <h3 id="orderSummaryHeading" class="summary-card-title">Order Summary</h3>
-
-            <div class="summary-product-row">
-              <img
-                src="images/placeholder-product.png"
-                alt="Selected product"
-                id="summaryProductImage"
-                class="summary-product-image"
-                loading="lazy"
-                decoding="async"
-              >
-              <div class="summary-product-info">
-                <h4 id="summaryProductName" class="summary-product-name"></h4>
-                <p class="summary-product-meta">
-                  Qty: <strong id="summaryQuantity">1</strong> &times; <strong id="summaryUnitPrice">&#2547;0</strong>
-                </p>
+          <!-- Right: Complete Order Summary -->
+          <aside class="order-panel" aria-label="Complete Order Summary">
+            <div class="panel-header">
+              <div>
+                <div class="panel-eyebrow">Review Before Submitting</div>
+                <h2 class="panel-title">Complete Order Summary</h2>
               </div>
             </div>
 
-            <dl class="summary-breakdown">
-              <div class="summary-line">
-                <dt>Unit Price</dt>
-                <dd id="summaryUnitPriceRow">&#2547;0</dd>
+            <div class="summary-product-preview">
+              <img id="summaryThumbImg" class="summary-thumb" src="" alt="Ordered product" />
+              <div style="min-width:0;">
+                <div id="summaryProductName" class="summary-prod-name">--</div>
+                <div id="summaryProductId" class="summary-prod-id">ID: --</div>
               </div>
-              <div class="summary-line">
-                <dt>Quantity</dt>
-                <dd id="summaryQuantityRow">1</dd>
-              </div>
-              <div class="summary-line">
-                <dt>Subtotal</dt>
-                <dd id="summarySubtotal">&#2547;0</dd>
-              </div>
-              <div class="summary-line summary-discount-line hidden" id="summaryDiscountRow">
-                <dt>
-                  Voucher Discount
-                  <span class="summary-voucher-tag" id="summaryVoucherCode"></span>
-                </dt>
-                <dd id="summaryDiscount" class="discount-value">-&#2547;0</dd>
-              </div>
-              <div class="summary-line summary-total-line">
-                <dt>Final Total</dt>
-                <dd id="summaryFinalTotal" class="final-total-value">&#2547;0</dd>
-              </div>
-            </dl>
+            </div>
 
-            <div class="summary-safety-note">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-              <span>All prices and voucher discounts are verified directly against live store records before confirmation.</span>
+            <div class="summary-list">
+              <div class="summary-row">
+                <span class="summary-key">Customer Name</span>
+                <span id="summaryCustomerName" class="summary-val placeholder">Not entered yet</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Customer Phone</span>
+                <span id="summaryCustomerPhone" class="summary-val placeholder">Not entered yet</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Barisal Area</span>
+                <span id="summaryCustomerArea" class="summary-val placeholder">Not entered yet</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Distance (Notun Bazar)</span>
+                <span id="summaryDistance" class="summary-val placeholder">Not selected</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Quantity</span>
+                <span id="summaryQuantity" class="summary-val">1</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Unit Price</span>
+                <span id="summaryUnitPrice" class="summary-val">৳0</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Voucher Code</span>
+                <span id="summaryVoucherCode" class="summary-val">None</span>
+              </div>
+            </div>
+
+            <div class="summary-totals-box">
+              <div class="breakdown-row">
+                <span>Subtotal</span>
+                <strong id="summarySubtotal">৳0</strong>
+              </div>
+              <div class="breakdown-row" style="color:var(--green-800);">
+                <span>Voucher Discount</span>
+                <strong id="summaryDiscount">-৳0</strong>
+              </div>
+              <div class="summary-final-row">
+                <span>Final Payable</span>
+                <span id="summaryFinalTotal">৳0</span>
+              </div>
             </div>
           </aside>
         </div>
-      </section>
-
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ==================== ORDER CONFIRMATION POPUP MODAL ==================== -->
-  <div id="orderModalOverlay" class="modal-overlay hidden" aria-hidden="true"></div>
-
-  <div
-    id="orderSuccessModal"
-    class="order-modal hidden"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="orderModalTitle"
-    aria-hidden="true"
-  >
-    <div class="order-modal-content">
-      <div class="order-modal-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-        </svg>
-      </div>
-
-      <h2 id="orderModalTitle" class="order-modal-title">Order Request Received</h2>
-
-      <p id="orderModalMessage" class="order-modal-message">
-        Thank You! Your order request has been received successfully. Our team will call you shortly to confirm your order.
-      </p>
-
-      <div class="order-id-box">
-        <span class="order-id-label">Your Order ID</span>
-        <strong id="confirmedOrderId" class="order-id-value"></strong>
-      </div>
-
-      <div id="confirmedOrderSummary" class="confirmed-order-details"></div>
-
-      <!-- Fallback Notice when WhatsApp popup is blocked or ADMIN_WHATSAPP is empty -->
-      <div id="whatsappFallbackBox" class="whatsapp-fallback-box hidden" role="status">
-        <p id="whatsappFallbackMessage" class="whatsapp-fallback-text"></p>
-        <a
-          href="https://wa.me/"
-          id="manualWhatsappLink"
-          class="btn btn-whatsapp btn-sm hidden"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open WhatsApp Message
-        </a>
-      </div>
-
-      <div class="order-modal-actions">
-        <a href="index.html" class="btn btn-primary">Back to Home</a>
-        <button type="button" id="closeOrderModalBtn" class="btn btn-outline">Close</button>
-      </div>
+  <!-- Sticky Mobile Buy Now Bar -->
+  <div id="mobileStickyBar" class="mobile-sticky-bar" style="display:none;">
+    <div class="sticky-price-info">
+      <span class="sticky-total-label">Final Payable</span>
+      <span id="stickyTotalAmount" class="sticky-total-val">৳0</span>
     </div>
+    <button id="stickyBuyNowBtn" class="sticky-buy-btn" type="button">BUY NOW</button>
   </div>
 
-  <!-- ==================== SHOPPING CART DRAWER (SHARED WITH INDEX) ==================== -->
-  <div id="cartOverlay" class="cart-overlay hidden" aria-hidden="true"></div>
-
-  <aside
-    id="cartDrawer"
-    class="cart-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cartDrawerTitle"
-    aria-hidden="true"
-  >
-    <div class="cart-drawer-header">
-      <div class="cart-drawer-title-wrap">
-        <h2 id="cartDrawerTitle" class="cart-drawer-title">Your Shopping Cart</h2>
-        <span class="cart-drawer-count" id="cartDrawerItemCount">0 items</span>
-      </div>
-      <button type="button" id="closeCartBtn" class="cart-close-btn" aria-label="Close shopping cart">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Image Zoom Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Product image zoom preview" aria-hidden="true">
+    <div class="modal-dialog lightbox-dialog">
+      <button id="closeLightboxBtn" class="modal-close-x" type="button" aria-label="Close image preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Product zoomed preview" />
     </div>
+  </div>
 
-    <div class="cart-drawer-body">
-      <div id="cartEmptyState" class="cart-empty-state">
-        <div class="cart-empty-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-        </div>
-        <h3>Your cart is empty</h3>
-        <p>Add products from RBR POLTI HOUSE to keep track of items you want to order.</p>
-        <a href="index.html#products-section" id="cartBrowseBtn" class="btn btn-primary">Browse Products</a>
+  <!-- Order Success Popup Modal -->
+  <div id="orderSuccessModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="successModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button id="closeSuccessModalBtn" class="modal-close-x" type="button" aria-label="Close confirmation popup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="success-icon-ring" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
       </div>
 
-      <ul id="cartItemsList" class="cart-items-list" aria-live="polite"></ul>
-    </div>
+      <h2 id="successModalTitle" class="success-modal-title">Order Received!</h2>
 
-    <div class="cart-drawer-footer hidden" id="cartDrawerFooter">
-      <div class="cart-subtotal-row">
-        <span class="cart-subtotal-label">Subtotal</span>
-        <strong class="cart-subtotal-value" id="cartSubtotal">&#2547;0</strong>
-      </div>
-      <p class="cart-order-note">
-        Select any item above to review full details and complete your order on its product page.
+      <p id="successModalMessage" class="success-modal-message">
+        Thank You! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। আমাদের টিমের একজন সদস্য খুব শীঘ্রই আপনাকে ফোন করে অর্ডারটি কনফার্ম করবেন।
       </p>
-      <div class="cart-footer-actions">
-        <button type="button" id="clearCartBtn" class="btn btn-outline">Clear Cart</button>
-        <a href="index.html#products-section" id="cartProceedProductBtn" class="btn btn-primary">Browse More</a>
+
+      <div class="order-meta-box">
+        <div class="order-meta-row">
+          <span style="color:var(--text-600);font-weight:700;">Generated Order ID:</span>
+          <span id="successOrderId" class="order-id-pill">--</span>
+        </div>
+        <div class="order-meta-row">
+          <span style="color:var(--text-600);font-weight:700;">Confirmation Method:</span>
+          <strong id="successMethodText" style="color:var(--green-900);text-transform:uppercase;">--</strong>
+        </div>
+        <div class="order-meta-row">
+          <span style="color:var(--text-600);font-weight:700;">Initial Order Status:</span>
+          <strong style="color:var(--accent-gold);">Pending Confirmation</strong>
+        </div>
+      </div>
+
+      <div id="whatsappFallbackBox" class="whatsapp-fallback-note">
+        <p id="whatsappFallbackText"></p>
+        <a id="whatsappManualLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-confirm" style="margin-top:10px;width:100%;display:none;">
+          <span>Open WhatsApp Order Message</span>
+        </a>
+      </div>
+
+      <div class="modal-action-row">
+        <button id="successModalCloseBtn" type="button" class="btn-secondary-outline">Close</button>
+        <a href="index.html" class="btn-primary-solid">Return Home</a>
       </div>
     </div>
-  </aside>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer" id="footer-contact">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col footer-about">
-          <div class="footer-brand">
-            <span class="brand-logo" aria-hidden="true">
-              <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="40" height="40" rx="8" fill="#16A34A"/>
-                <path d="M20 8L9 17.5V31H16.5V23.5H23.5V31H31V17.5L20 8Z" fill="#FFFFFF"/>
-              </svg>
-            </span>
-            <strong class="footer-brand-name">RBR POLTI HOUSE</strong>
-          </div>
-          <h3 class="footer-heading">About Us</h3>
-          <p class="footer-text">
-            RBR POLTI HOUSE is committed to delivering fresh, clean, and high-quality products with honest pricing and dependable customer service for every household in Barisal.
-          </p>
-        </div>
-
-        <div class="footer-col footer-links">
-          <h3 class="footer-heading">Quick Links</h3>
-          <ul class="footer-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#products-section">Available Products</a></li>
-            <li><a href="index.html#featured-section">Featured Products</a></li>
-            <li><a href="index.html#discounted-section">Discounted Products</a></li>
-            <li><a href="index.html#latest-section">Latest Products</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col footer-contact-info">
-          <h3 class="footer-heading">Contact Information</h3>
-          <ul class="footer-contact-list">
-            <li>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span id="storeAddressText">Notun Bazar, Barisal</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <span id="storePhoneText">Order confirmation via phone call</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span id="storeEmailText">support@rbrpoltihouse.com</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="footer-col footer-support">
-          <h3 class="footer-heading">Customer Support</h3>
-          <p class="footer-text">
-            Have a question about your order or delivery area around Barisal? Contact our support team directly.
-          </p>
-          <a
-            href="https://wa.me/"
-            id="whatsappContactLink"
-            class="btn btn-whatsapp"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-whatsapp-link
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.41zM12.07 21.82h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.88 9.88 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.44 9.86-9.84 9.86zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-            </svg>
-            <span>Chat on WhatsApp</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="copyright-text">
-          &copy; <span id="currentYear">2026</span> <strong>RBR POLTI HOUSE</strong>. All rights reserved.
-        </p>
-      </div>
-    </div>
-  </footer>
+  </div>
 
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Firebase SDK (Realtime Database) & External App Scripts -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
-  <script src="js/firebase.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="copyrightYear"></span> RBR POLTI HOUSE &mdash; Barisal, Bangladesh.</span>
+      <span>Currency: Bangladeshi Taka (৳)</span>
+    </div>
+  </footer>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      push,
+      update,
+      runTransaction,
+      onValue,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    /* ========================================================================
+       1. FIREBASE CONFIGURATION & ADMIN WHATSAPP SETTING
+       ======================================================================== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCzuEN1_1t7bPIzL81kd_K2WzLlTPFYoiM",
+      authDomain: "seling-bet.firebaseapp.com",
+      databaseURL: "https://seling-bet-default-rtdb.firebaseio.com",
+      projectId: "seling-bet",
+      storageBucket: "seling-bet.firebasestorage.app",
+      messagingSenderId: "827946803825",
+      appId: "1:827946803825:web:384a99adccf01b4f0b31d0"
+    };
+
+    // Configure Admin WhatsApp number in international digits only (e.g. "8801XXXXXXXXX")
+    const ADMIN_WHATSAPP = "";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const database = getDatabase(app);
+
+    /* ========================================================================
+       2. CONSTANTS & FALLBACKS
+       ======================================================================== */
+    const CURRENCY = "৳";
+    const CALL_CONFIRM_SUCCESS_MSG =
+      "Thank You! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। আমাদের টিমের একজন সদস্য খুব শীঘ্রই আপনাকে ফোন করে অর্ডারটি কনফার্ম করবেন।";
+
+    const FALLBACK_PRODUCT_SVG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f0fdf4"/>
+              <stop offset="100%" stop-color="#dcfce7"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="420" fill="url(#bg)"/>
+          <g fill="none" stroke="#198754" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+            <rect x="210" y="125" width="140" height="110" rx="14"/>
+            <circle cx="252" cy="164" r="12"/>
+            <path d="M215 218l42-40 28 26 22-18 38 32"/>
+          </g>
+          <text x="280" y="274" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0f5132">
+            RBR POLTI HOUSE
+          </text>
+          <text x="280" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#475569">
+            Product Image Unavailable
+          </text>
+        </svg>`
+      );
+
+    /* ========================================================================
+       3. APPLICATION STATE
+       ======================================================================== */
+    const state = {
+      productId: "",
+      product: null,
+      quantity: 1,
+      appliedVoucher: null, // { code, discountType, discountValue, minimumOrder, maxUses, usedCount, active, expiryDate }
+      isOrderFormVisible: false,
+      isSubmitting: false,
+      currentUser: null,
+      unsubscribeProduct: null
+    };
+
+    /* ========================================================================
+       4. DOM REFERENCES
+       ======================================================================== */
+    const dom = {
+      networkBanner: document.getElementById("networkBanner"),
+      breadcrumbCategory: document.getElementById("breadcrumbCategory"),
+      breadcrumbProduct: document.getElementById("breadcrumbProduct"),
+
+      loadingSection: document.getElementById("loadingSection"),
+      unavailableSection: document.getElementById("unavailableSection"),
+      unavailableTitle: document.getElementById("unavailableTitle"),
+      unavailableDesc: document.getElementById("unavailableDesc"),
+      retryLoadBtn: document.getElementById("retryLoadBtn"),
+
+      productDetailsSection: document.getElementById("productDetailsSection"),
+      productImageFrame: document.getElementById("productImageFrame"),
+      productMainImg: document.getElementById("productMainImg"),
+      productDiscountBadge: document.getElementById("productDiscountBadge"),
+      productIdBadge: document.getElementById("productIdBadge"),
+      productCategoryBadge: document.getElementById("productCategoryBadge"),
+      productStockBadge: document.getElementById("productStockBadge"),
+      productTitleHeading: document.getElementById("productTitleHeading"),
+      productSalePrice: document.getElementById("productSalePrice"),
+      productRegularPrice: document.getElementById("productRegularPrice"),
+      productDiscountPill: document.getElementById("productDiscountPill"),
+      productDescriptionText: document.getElementById("productDescriptionText"),
+
+      qtyStockHint: document.getElementById("qtyStockHint"),
+      qtyDecreaseBtn: document.getElementById("qtyDecreaseBtn"),
+      qtyInput: document.getElementById("qtyInput"),
+      qtyIncreaseBtn: document.getElementById("qtyIncreaseBtn"),
+      calcQtyText: document.getElementById("calcQtyText"),
+      calcSubtotalText: document.getElementById("calcSubtotalText"),
+      calcDiscountRow: document.getElementById("calcDiscountRow"),
+      calcVoucherTag: document.getElementById("calcVoucherTag"),
+      calcDiscountText: document.getElementById("calcDiscountText"),
+      calcFinalTotalText: document.getElementById("calcFinalTotalText"),
+
+      voucherCodeInput: document.getElementById("voucherCodeInput"),
+      applyVoucherBtn: document.getElementById("applyVoucherBtn"),
+      removeVoucherBtn: document.getElementById("removeVoucherBtn"),
+      voucherFeedback: document.getElementById("voucherFeedback"),
+
+      buyNowRevealBtn: document.getElementById("buyNowRevealBtn"),
+      mobileStickyBar: document.getElementById("mobileStickyBar"),
+      stickyTotalAmount: document.getElementById("stickyTotalAmount"),
+      stickyBuyNowBtn: document.getElementById("stickyBuyNowBtn"),
+
+      orderSection: document.getElementById("orderSection"),
+      orderForm: document.getElementById("orderForm"),
+      customerNameInput: document.getElementById("customerNameInput"),
+      customerPhoneInput: document.getElementById("customerPhoneInput"),
+      customerAreaInput: document.getElementById("customerAreaInput"),
+      distanceSelect: document.getElementById("distanceSelect"),
+      customDistanceWrap: document.getElementById("customDistanceWrap"),
+      customDistanceInput: document.getElementById("customDistanceInput"),
+      fullAddressInput: document.getElementById("fullAddressInput"),
+
+      customerNameError: document.getElementById("customerNameError"),
+      customerPhoneError: document.getElementById("customerPhoneError"),
+      customerAreaError: document.getElementById("customerAreaError"),
+      distanceError: document.getElementById("distanceError"),
+      fullAddressError: document.getElementById("fullAddressError"),
+
+      callConfirmBtn: document.getElementById("callConfirmBtn"),
+      whatsappOrderBtn: document.getElementById("whatsappOrderBtn"),
+
+      summaryThumbImg: document.getElementById("summaryThumbImg"),
+      summaryProductName: document.getElementById("summaryProductName"),
+      summaryProductId: document.getElementById("summaryProductId"),
+      summaryCustomerName: document.getElementById("summaryCustomerName"),
+      summaryCustomerPhone: document.getElementById("summaryCustomerPhone"),
+      summaryCustomerArea: document.getElementById("summaryCustomerArea"),
+      summaryDistance: document.getElementById("summaryDistance"),
+      summaryQuantity: document.getElementById("summaryQuantity"),
+      summaryUnitPrice: document.getElementById("summaryUnitPrice"),
+      summaryVoucherCode: document.getElementById("summaryVoucherCode"),
+      summarySubtotal: document.getElementById("summarySubtotal"),
+      summaryDiscount: document.getElementById("summaryDiscount"),
+      summaryFinalTotal: document.getElementById("summaryFinalTotal"),
+
+      lightboxModal: document.getElementById("lightboxModal"),
+      lightboxImg: document.getElementById("lightboxImg"),
+      closeLightboxBtn: document.getElementById("closeLightboxBtn"),
+
+      orderSuccessModal: document.getElementById("orderSuccessModal"),
+      closeSuccessModalBtn: document.getElementById("closeSuccessModalBtn"),
+      successModalCloseBtn: document.getElementById("successModalCloseBtn"),
+      successModalMessage: document.getElementById("successModalMessage"),
+      successOrderId: document.getElementById("successOrderId"),
+      successMethodText: document.getElementById("successMethodText"),
+      whatsappFallbackBox: document.getElementById("whatsappFallbackBox"),
+      whatsappFallbackText: document.getElementById("whatsappFallbackText"),
+      whatsappManualLink: document.getElementById("whatsappManualLink"),
+
+      toastContainer: document.getElementById("toastContainer"),
+      copyrightYear: document.getElementById("copyrightYear")
+    };
+
+    /* ========================================================================
+       5. SAFE VALIDATION, SANITIZATION & MATH HELPERS
+       ======================================================================== */
+    function sanitizeImageUrl(rawUrl) {
+      if (typeof rawUrl !== "string") return FALLBACK_PRODUCT_SVG;
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return FALLBACK_PRODUCT_SVG;
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+      } catch (_err) {
+        return FALLBACK_PRODUCT_SVG;
+      }
+      return FALLBACK_PRODUCT_SVG;
+    }
+
+    function toNonNegativeNumber(val, fallback = 0) {
+      const n = Number(val);
+      return Number.isFinite(n) && n >= 0 ? n : fallback;
+    }
+
+    function toNonNegativeInt(val, fallback = 0) {
+      const n = Math.floor(Number(val));
+      return Number.isFinite(n) && n >= 0 ? n : fallback;
+    }
+
+    function roundMoney(amount) {
+      return Math.max(0, Math.round(toNonNegativeNumber(amount, 0) * 100) / 100);
+    }
+
+    function formatBDT(amount) {
+      const safe = roundMoney(amount);
+      const formatted = Number.isInteger(safe)
+        ? safe.toLocaleString("en-US")
+        : safe.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `${CURRENCY}${formatted}`;
+    }
+
+    function computeAuthoritativePrices(raw) {
+      let regularPrice = toNonNegativeNumber(raw.regularPrice, 0);
+      let salePrice = toNonNegativeNumber(raw.salePrice, 0);
+
+      if (regularPrice <= 0 && salePrice > 0) regularPrice = salePrice;
+      if (salePrice <= 0 && regularPrice > 0) salePrice = regularPrice;
+      if (salePrice > regularPrice && regularPrice > 0) salePrice = regularPrice;
+
+      const unitPrice = salePrice > 0 ? salePrice : regularPrice;
+      const hasDiscount = regularPrice > 0 && unitPrice > 0 && unitPrice < regularPrice;
+      const discountPercent = hasDiscount
+        ? Math.round(((regularPrice - unitPrice) / regularPrice) * 100)
+        : 0;
+
+      return {
+        regularPrice: roundMoney(regularPrice),
+        salePrice: roundMoney(unitPrice),
+        hasDiscount: hasDiscount && discountPercent > 0,
+        discountPercent
+      };
+    }
+
+    function normalizeProduct(id, raw) {
+      if (!raw || typeof raw !== "object") return null;
+      if (raw.published !== true) return null;
+
+      const prices = computeAuthoritativePrices(raw);
+      if (prices.salePrice <= 0) return null;
+
+      return {
+        id: String(id),
+        name: typeof raw.name === "string" && raw.name.trim() ? raw.name.trim() : "Unnamed Product",
+        description:
+          typeof raw.description === "string" && raw.description.trim()
+            ? raw.description.trim()
+            : "Fresh, verified product supplied by RBR POLTI HOUSE, Barisal.",
+        image: sanitizeImageUrl(raw.image),
+        category:
+          typeof raw.category === "string" && raw.category.trim()
+            ? raw.category.trim()
+            : "Other Products",
+        regularPrice: prices.regularPrice,
+        salePrice: prices.salePrice,
+        hasDiscount: prices.hasDiscount,
+        discountPercent: prices.discountPercent,
+        stock: toNonNegativeInt(raw.stock, 0),
+        published: true
+      };
+    }
+
+    function normalizeBdPhone(rawPhone) {
+      const cleaned = String(rawPhone || "").replace(/[\s\-()]/g, "");
+      const match = cleaned.match(/^(?:\+?88)?(01[3-9]\d{8})$/);
+      return match ? match[1] : null;
+    }
+
+    function createSvgIcon(paths, size = 16) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("width", String(size));
+      svg.setAttribute("height", String(size));
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2.2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      paths.forEach((p) => {
+        const el = document.createElementNS(ns, p.tag || "path");
+        Object.entries(p.attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+        svg.appendChild(el);
+      });
+      return svg;
+    }
+
+    /* ========================================================================
+       6. TOAST NOTIFICATIONS
+       ======================================================================== */
+    function showToast(title, message, type = "success", duration = 3800) {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type === "error" ? "toast-error" : type === "info" ? "toast-info" : ""}`;
+      toast.setAttribute("role", "status");
+
+      const iconWrap = document.createElement("div");
+      iconWrap.className = "toast-icon";
+      iconWrap.appendChild(
+        createSvgIcon(
+          type === "error"
+            ? [
+                { tag: "circle", attrs: { cx: "12", cy: "12", r: "10" } },
+                { tag: "line", attrs: { x1: "15", y1: "9", x2: "9", y2: "15" } },
+                { tag: "line", attrs: { x1: "9", y1: "9", x2: "15", y2: "15" } }
+              ]
+            : type === "info"
+            ? [
+                { tag: "circle", attrs: { cx: "12", cy: "12", r: "10" } },
+                { tag: "line", attrs: { x1: "12", y1: "16", x2: "12", y2: "12" } },
+                { tag: "line", attrs: { x1: "12", y1: "8", x2: "12.01", y2: "8" } }
+              ]
+            : [{ tag: "polyline", attrs: { points: "20 6 9 17 4 12" } }],
+          14
+        )
+      );
+
+      const body = document.createElement("div");
+      body.className = "toast-body";
+      const tEl = document.createElement("div");
+      tEl.className = "toast-title";
+      tEl.textContent = title;
+      const mEl = document.createElement("div");
+      mEl.className = "toast-message";
+      mEl.textContent = message;
+      body.appendChild(tEl);
+      body.appendChild(mEl);
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "toast-close";
+      closeBtn.setAttribute("aria-label", "Close notification");
+      closeBtn.appendChild(
+        createSvgIcon(
+          [
+            { tag: "line", attrs: { x1: "18", y1: "6", x2: "6", y2: "18" } },
+            { tag: "line", attrs: { x1: "6", y1: "6", x2: "18", y2: "18" } }
+          ],
+          15
+        )
+      );
+
+      const dismiss = () => {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+      };
+      closeBtn.addEventListener("click", dismiss);
+
+      toast.appendChild(iconWrap);
+      toast.appendChild(body);
+      toast.appendChild(closeBtn);
+      dom.toastContainer.appendChild(toast);
+
+      while (dom.toastContainer.children.length > 4) {
+        dom.toastContainer.removeChild(dom.toastContainer.firstChild);
+      }
+
+      if (duration > 0) {
+        window.setTimeout(dismiss, duration);
+      }
+    }
+
+    /* ========================================================================
+       7. VOUCHER VALIDATION & DISCOUNT ENGINE
+       ======================================================================== */
+    function evaluateVoucher(rawVoucher, codeKey, subtotal) {
+      if (!rawVoucher || typeof rawVoucher !== "object") {
+        return { valid: false, reason: `Voucher "${codeKey}" does not exist.` };
+      }
+
+      if (rawVoucher.active !== true) {
+        return { valid: false, reason: `Voucher "${codeKey}" is currently inactive.` };
+      }
+
+      const now = Date.now();
+      const expiryDate = Number(rawVoucher.expiryDate);
+      if (Number.isFinite(expiryDate) && expiryDate > 0 && now > expiryDate) {
+        return { valid: false, reason: `Voucher "${codeKey}" has expired.` };
+      }
+
+      const minimumOrder = toNonNegativeNumber(rawVoucher.minimumOrder, 0);
+      if (subtotal < minimumOrder) {
+        return {
+          valid: false,
+          reason: `Minimum order of ${formatBDT(minimumOrder)} is required for voucher "${codeKey}".`
+        };
+      }
+
+      const maxUses = toNonNegativeInt(rawVoucher.maxUses, 0);
+      const usedCount = toNonNegativeInt(rawVoucher.usedCount, 0);
+      if (maxUses > 0 && usedCount >= maxUses) {
+        return {
+          valid: false,
+          reason: `Voucher "${codeKey}" has reached its maximum usage limit.`
+        };
+      }
+
+      const discountType =
+        typeof rawVoucher.discountType === "string"
+          ? rawVoucher.discountType.trim().toLowerCase()
+          : "fixed";
+      const discountValue = toNonNegativeNumber(rawVoucher.discountValue, 0);
+      if (discountValue <= 0) {
+        return { valid: false, reason: `Voucher "${codeKey}" has an invalid discount value.` };
+      }
+
+      let discountAmount = 0;
+      if (discountType === "percentage" || discountType === "percent") {
+        const clampedPct = Math.min(discountValue, 100);
+        discountAmount = roundMoney((subtotal * clampedPct) / 100);
+      } else {
+        discountAmount = roundMoney(discountValue);
+      }
+
+      // Ensure discount never exceeds subtotal
+      discountAmount = Math.min(discountAmount, subtotal);
+
+      return {
+        valid: true,
+        voucher: {
+          code: String(rawVoucher.code || codeKey).trim().toUpperCase(),
+          discountType: discountType === "percentage" || discountType === "percent" ? "percentage" : "fixed",
+          discountValue,
+          minimumOrder,
+          maxUses,
+          usedCount,
+          active: true,
+          expiryDate: Number.isFinite(expiryDate) ? expiryDate : 0
+        },
+        discountAmount
+      };
+    }
+
+    function calculatePricingSummary() {
+      if (!state.product) {
+        return {
+          unitPrice: 0,
+          quantity: 0,
+          subtotal: 0,
+          voucherCode: "",
+          discount: 0,
+          finalTotal: 0
+        };
+      }
+
+      const unitPrice = state.product.salePrice;
+      const quantity = state.product.stock > 0 ? state.quantity : 0;
+      const subtotal = roundMoney(unitPrice * quantity);
+
+      let discount = 0;
+      let voucherCode = "";
+
+      if (state.appliedVoucher && subtotal > 0) {
+        const check = evaluateVoucher(state.appliedVoucher, state.appliedVoucher.code, subtotal);
+        if (check.valid) {
+          discount = check.discountAmount;
+          voucherCode = check.voucher.code;
+        } else {
+          // If quantity dropped below minimumOrder, detach voucher cleanly
+          state.appliedVoucher = null;
+          setVoucherFeedback(check.reason, "error");
+          dom.removeVoucherBtn.classList.remove("is-visible");
+        }
+      }
+
+      const finalTotal = roundMoney(Math.max(0, subtotal - discount));
+      return {
+        unitPrice,
+        quantity,
+        subtotal,
+        voucherCode,
+        discount,
+        finalTotal
+      };
+    }
+
+    function setVoucherFeedback(message, type = "") {
+      if (!message) {
+        dom.voucherFeedback.className = "voucher-feedback";
+        dom.voucherFeedback.textContent = "";
+        return;
+      }
+      dom.voucherFeedback.className = `voucher-feedback is-visible ${type}`;
+      dom.voucherFeedback.textContent = message;
+    }
+
+    async function handleApplyVoucher() {
+      if (!state.product || state.product.stock <= 0) {
+        showToast("Unavailable", "Cannot apply voucher to an out-of-stock product.", "error");
+        return;
+      }
+
+      const rawCode = dom.voucherCodeInput.value.trim().toUpperCase();
+      if (!rawCode) {
+        setVoucherFeedback("Please enter a voucher code.", "error");
+        dom.voucherCodeInput.focus();
+        return;
+      }
+
+      if (!/^[A-Z0-9_-]{2,40}$/.test(rawCode)) {
+        setVoucherFeedback("Invalid voucher code format.", "error");
+        return;
+      }
+
+      // Prevent stacking multiple vouchers by replacing only after removal or validating fresh
+      dom.applyVoucherBtn.disabled = true;
+      dom.applyVoucherBtn.textContent = "Checking...";
+
+      try {
+        const voucherSnap = await get(ref(database, `vouchers/${rawCode}`));
+        if (!voucherSnap.exists()) {
+          state.appliedVoucher = null;
+          dom.removeVoucherBtn.classList.remove("is-visible");
+          setVoucherFeedback(`Invalid voucher code "${rawCode}".`, "error");
+          updatePriceAndSummaryUI();
+          return;
+        }
+
+        const subtotal = roundMoney(state.product.salePrice * state.quantity);
+        const result = evaluateVoucher(voucherSnap.val(), rawCode, subtotal);
+
+        if (!result.valid) {
+          state.appliedVoucher = null;
+          dom.removeVoucherBtn.classList.remove("is-visible");
+          setVoucherFeedback(result.reason, "error");
+          updatePriceAndSummaryUI();
+          return;
+        }
+
+        state.appliedVoucher = result.voucher;
+        dom.voucherCodeInput.value = result.voucher.code;
+        dom.removeVoucherBtn.classList.add("is-visible");
+
+        const descLabel =
+          result.voucher.discountType === "percentage"
+            ? `${result.voucher.discountValue}% off`
+            : `${formatBDT(result.voucher.discountValue)} off`;
+
+        setVoucherFeedback(
+          `Voucher "${result.voucher.code}" applied (${descLabel})! You save ${formatBDT(result.discountAmount)}.`,
+          "success"
+        );
+        showToast("Voucher Applied", `Saved ${formatBDT(result.discountAmount)} on your order.`, "success");
+        updatePriceAndSummaryUI();
+      } catch (err) {
+        setVoucherFeedback(
+          err && err.message
+            ? `Could not verify voucher: ${err.message}`
+            : "Unable to verify voucher right now.",
+          "error"
+        );
+      } finally {
+        dom.applyVoucherBtn.disabled = false;
+        dom.applyVoucherBtn.textContent = "Apply Voucher";
+      }
+    }
+
+    function handleRemoveVoucher() {
+      if (!state.appliedVoucher) return;
+      const oldCode = state.appliedVoucher.code;
+      state.appliedVoucher = null;
+      dom.voucherCodeInput.value = "";
+      dom.removeVoucherBtn.classList.remove("is-visible");
+      setVoucherFeedback("", "");
+      updatePriceAndSummaryUI();
+      showToast("Voucher Removed", `Voucher "${oldCode}" has been removed.`, "info");
+    }
+
+    /* ========================================================================
+       8. UI RENDERING & ORDER SUMMARY SYNC
+       ======================================================================== */
+    function getEffectiveDistance() {
+      const selected = dom.distanceSelect.value;
+      if (selected === "Other") {
+        const custom = dom.customDistanceInput.value.trim();
+        return custom ? `Other: ${custom}` : "";
+      }
+      return selected;
+    }
+
+    function updatePriceAndSummaryUI() {
+      if (!state.product) return;
+      const p = state.product;
+      const calc = calculatePricingSummary();
+
+      // Mini breakdown inside product panel
+      dom.calcQtyText.textContent = String(calc.quantity);
+      dom.calcSubtotalText.textContent = formatBDT(calc.subtotal);
+
+      if (calc.discount > 0 && calc.voucherCode) {
+        dom.calcDiscountRow.style.display = "flex";
+        dom.calcVoucherTag.textContent = calc.voucherCode;
+        dom.calcDiscountText.textContent = `-${formatBDT(calc.discount)}`;
+      } else {
+        dom.calcDiscountRow.style.display = "none";
+      }
+
+      dom.calcFinalTotalText.textContent = formatBDT(calc.finalTotal);
+      dom.stickyTotalAmount.textContent = formatBDT(calc.finalTotal);
+
+      // Complete Order Summary panel
+      dom.summaryThumbImg.src = p.image;
+      dom.summaryThumbImg.alt = p.name;
+      dom.summaryProductName.textContent = p.name;
+      dom.summaryProductId.textContent = `ID: ${p.id}`;
+
+      const nameVal = dom.customerNameInput.value.trim();
+      const phoneVal = dom.customerPhoneInput.value.trim();
+      const areaVal = dom.customerAreaInput.value.trim();
+      const distVal = getEffectiveDistance();
+
+      setSummaryValue(dom.summaryCustomerName, nameVal, "Not entered yet");
+      setSummaryValue(dom.summaryCustomerPhone, phoneVal, "Not entered yet");
+      setSummaryValue(dom.summaryCustomerArea, areaVal, "Not entered yet");
+      setSummaryValue(dom.summaryDistance, distVal, "Not selected");
+
+      dom.summaryQuantity.textContent = String(calc.quantity);
+      dom.summaryUnitPrice.textContent = formatBDT(calc.unitPrice);
+      dom.summaryVoucherCode.textContent = calc.voucherCode || "None";
+      dom.summarySubtotal.textContent = formatBDT(calc.subtotal);
+      dom.summaryDiscount.textContent = `-${formatBDT(calc.discount)}`;
+      dom.summaryFinalTotal.textContent = formatBDT(calc.finalTotal);
+    }
+
+    function setSummaryValue(el, value, placeholderText) {
+      if (value) {
+        el.textContent = value;
+        el.classList.remove("placeholder");
+      } else {
+        el.textContent = placeholderText;
+        el.classList.add("placeholder");
+      }
+    }
+
+    function renderProductDetails(product) {
+      state.product = product;
+
+      // Clamp quantity to available stock
+      if (product.stock <= 0) {
+        state.quantity = 0;
+      } else {
+        if (state.quantity < 1) state.quantity = 1;
+        if (state.quantity > product.stock) state.quantity = product.stock;
+      }
+
+      document.title = `${product.name} | RBR POLTI HOUSE`;
+      dom.breadcrumbCategory.textContent = product.category;
+      dom.breadcrumbProduct.textContent = product.name;
+
+      dom.productMainImg.src = product.image;
+      dom.productMainImg.alt = product.name;
+      dom.lightboxImg.src = product.image;
+      dom.lightboxImg.alt = product.name;
+
+      dom.productIdBadge.textContent = product.id;
+      dom.productCategoryBadge.textContent = product.category;
+      dom.productTitleHeading.textContent = product.name;
+      dom.productDescriptionText.textContent = product.description;
+
+      dom.productSalePrice.textContent = formatBDT(product.salePrice);
+      if (product.hasDiscount) {
+        dom.productRegularPrice.style.display = "inline";
+        dom.productRegularPrice.textContent = formatBDT(product.regularPrice);
+        dom.productDiscountPill.style.display = "inline-block";
+        dom.productDiscountPill.textContent = `Save ${product.discountPercent}%`;
+        dom.productDiscountBadge.style.display = "inline-block";
+        dom.productDiscountBadge.textContent = `-${product.discountPercent}% OFF`;
+      } else {
+        dom.productRegularPrice.style.display = "none";
+        dom.productDiscountPill.style.display = "none";
+        dom.productDiscountBadge.style.display = "none";
+      }
+
+      // Stock Indicator & Controls
+      if (product.stock <= 0) {
+        dom.productStockBadge.className = "stock-pill out-stock";
+        dom.productStockBadge.textContent = "Out of Stock";
+        dom.qtyStockHint.textContent = "Currently out of stock";
+        dom.qtyInput.value = "0";
+        dom.qtyInput.disabled = true;
+        dom.qtyDecreaseBtn.disabled = true;
+        dom.qtyIncreaseBtn.disabled = true;
+        dom.buyNowRevealBtn.disabled = true;
+        dom.buyNowRevealBtn.textContent = "OUT OF STOCK — ORDERING DISABLED";
+        dom.stickyBuyNowBtn.disabled = true;
+        dom.stickyBuyNowBtn.textContent = "Out of Stock";
+        dom.applyVoucherBtn.disabled = true;
+        dom.voucherCodeInput.disabled = true;
+        dom.callConfirmBtn.disabled = true;
+        dom.whatsappOrderBtn.disabled = true;
+      } else {
+        const isLow = product.stock <= 5;
+        dom.productStockBadge.className = `stock-pill ${isLow ? "low-stock" : "in-stock"}`;
+        dom.productStockBadge.textContent = isLow
+          ? `Low Stock (${product.stock} available)`
+          : `In Stock (${product.stock} available)`;
+
+        dom.qtyStockHint.textContent = `Available stock: ${product.stock} unit(s)`;
+        dom.qtyInput.disabled = false;
+        dom.qtyInput.min = "1";
+        dom.qtyInput.max = String(product.stock);
+        dom.qtyInput.value = String(state.quantity);
+        dom.qtyDecreaseBtn.disabled = state.quantity <= 1;
+        dom.qtyIncreaseBtn.disabled = state.quantity >= product.stock;
+
+        dom.buyNowRevealBtn.disabled = false;
+        dom.stickyBuyNowBtn.disabled = false;
+        dom.stickyBuyNowBtn.textContent = "BUY NOW";
+        dom.applyVoucherBtn.disabled = false;
+        dom.voucherCodeInput.disabled = false;
+        dom.callConfirmBtn.disabled = state.isSubmitting;
+        dom.whatsappOrderBtn.disabled = state.isSubmitting;
+      }
+
+      dom.loadingSection.style.display = "none";
+      dom.unavailableSection.style.display = "none";
+      dom.productDetailsSection.style.display = "block";
+      dom.mobileStickyBar.style.display = "flex";
+
+      updatePriceAndSummaryUI();
+    }
+
+    function showUnavailableState(title, description) {
+      state.product = null;
+      dom.loadingSection.style.display = "none";
+      dom.productDetailsSection.style.display = "none";
+      dom.orderSection.classList.remove("is-visible");
+      dom.mobileStickyBar.style.display = "none";
+      dom.unavailableTitle.textContent = title;
+      dom.unavailableDesc.textContent = description;
+      dom.breadcrumbProduct.textContent = "Unavailable";
+      dom.unavailableSection.style.display = "block";
+    }
+
+    function updateQuantity(nextQty) {
+      if (!state.product || state.product.stock <= 0) return;
+      let clamped = Math.floor(Number(nextQty));
+      if (!Number.isFinite(clamped) || clamped < 1) clamped = 1;
+      if (clamped > state.product.stock) {
+        clamped = state.product.stock;
+        showToast(
+          "Stock Limit",
+          `Maximum available stock for this product is ${state.product.stock}.`,
+          "info"
+        );
+      }
+      state.quantity = clamped;
+      dom.qtyInput.value = String(clamped);
+      dom.qtyDecreaseBtn.disabled = clamped <= 1;
+      dom.qtyIncreaseBtn.disabled = clamped >= state.product.stock;
+      updatePriceAndSummaryUI();
+    }
+
+    /* ========================================================================
+       9. FORM VALIDATION (FIELD-SPECIFIC MESSAGES)
+       ======================================================================== */
+    function setFieldError(inputEl, errorEl, message) {
+      if (message) {
+        inputEl.classList.add("is-invalid");
+        errorEl.textContent = message;
+        errorEl.classList.add("is-visible");
+      } else {
+        inputEl.classList.remove("is-invalid");
+        errorEl.textContent = "";
+        errorEl.classList.remove("is-visible");
+      }
+    }
+
+    function validateOrderForm(focusFirstError = true) {
+      let firstInvalidEl = null;
+      let valid = true;
+
+      // 1. Customer Full Name
+      const name = dom.customerNameInput.value.trim();
+      if (name.length < 2) {
+        setFieldError(
+          dom.customerNameInput,
+          dom.customerNameError,
+          "Please enter your full name (at least 2 characters)."
+        );
+        valid = false;
+        firstInvalidEl = firstInvalidEl || dom.customerNameInput;
+      } else {
+        setFieldError(dom.customerNameInput, dom.customerNameError, "");
+      }
+
+      // 2. Bangladeshi Mobile Number
+      const normalizedPhone = normalizeBdPhone(dom.customerPhoneInput.value);
+      if (!normalizedPhone) {
+        setFieldError(
+          dom.customerPhoneInput,
+          dom.customerPhoneError,
+          "Enter a valid Bangladeshi mobile number (e.g. 017XXXXXXXX or +88017XXXXXXXX)."
+        );
+        valid = false;
+        firstInvalidEl = firstInvalidEl || dom.customerPhoneInput;
+      } else {
+        setFieldError(dom.customerPhoneInput, dom.customerPhoneError, "");
+      }
+
+      // 3. Barisal Area / Location
+      const area = dom.customerAreaInput.value.trim();
+      if (area.length < 2) {
+        setFieldError(
+          dom.customerAreaInput,
+          dom.customerAreaError,
+          "Please enter your Barisal area or location."
+        );
+        valid = false;
+        firstInvalidEl = firstInvalidEl || dom.customerAreaInput;
+      } else {
+        setFieldError(dom.customerAreaInput, dom.customerAreaError, "");
+      }
+
+      // 4. Distance from Notun Bazar
+      const distSelectVal = dom.distanceSelect.value;
+      const customDistVal = dom.customDistanceInput.value.trim();
+      if (!distSelectVal) {
+        setFieldError(
+          dom.distanceSelect,
+          dom.distanceError,
+          "Please select your distance from Notun Bazar."
+        );
+        valid = false;
+        firstInvalidEl = firstInvalidEl || dom.distanceSelect;
+      } else if (distSelectVal === "Other" && !customDistVal) {
+        setFieldError(
+          dom.customDistanceInput,
+          dom.distanceError,
+          "Please specify your custom distance from Notun Bazar."
+        );
+        valid = false;
+        firstInvalidEl = firstInvalidEl || dom.customDistanceInput;
+      } else {
+        dom.distanceSelect.classList.remove("is-invalid");
+        dom.customDistanceInput.classList.remove("is-invalid");
+        dom.distanceError.textContent = "";
+        dom.distanceError.classList.remove("is-visible");
+      }
+
+      // 5. Detailed Full Address
+      const fullAddress = dom.fullAddressInput.value.trim();
+      if (fullAddress.length < 5) {
+        setFieldError(
+          dom.fullAddressInput,
+          dom.fullAddressError,
+          "Please provide a detailed delivery address (house, road, or landmark)."
+        );
+        valid = false;
+        firstInvalidEl = firstInvalidEl || dom.fullAddressInput;
+      } else {
+        setFieldError(dom.fullAddressInput, dom.fullAddressError, "");
+      }
+
+      if (!valid && focusFirstError && firstInvalidEl) {
+        firstInvalidEl.focus();
+        firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      return {
+        valid,
+        data: {
+          customerName: name,
+          customerPhone: normalizedPhone || "",
+          customerArea: area,
+          distanceFromNotunBazar:
+            distSelectVal === "Other" ? `Other: ${customDistVal}` : distSelectVal,
+          fullAddress
+        }
+      };
+    }
+
+    /* ========================================================================
+       10. TRANSACTION-SAFE ORDER SUBMISSION (CALL & WHATSAPP)
+       ======================================================================== */
+    function setSubmittingState(submitting, activeMethod = "") {
+      state.isSubmitting = submitting;
+      dom.callConfirmBtn.disabled = submitting;
+      dom.whatsappOrderBtn.disabled = submitting;
+
+      if (submitting && activeMethod === "call") {
+        dom.callConfirmBtn.textContent = "";
+        const spinner = document.createElement("span");
+        spinner.className = "spinner-inline";
+        const label = document.createElement("span");
+        label.textContent = "PLACING ORDER...";
+        dom.callConfirmBtn.appendChild(spinner);
+        dom.callConfirmBtn.appendChild(label);
+      } else {
+        dom.callConfirmBtn.textContent = "";
+        dom.callConfirmBtn.appendChild(
+          createSvgIcon([
+            {
+              tag: "path",
+              attrs: {
+                d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              }
+            }
+          ], 18)
+        );
+        const span = document.createElement("span");
+        span.textContent = "CALL CONFIRM ORDER";
+        dom.callConfirmBtn.appendChild(span);
+      }
+
+      if (submitting && activeMethod === "whatsapp") {
+        dom.whatsappOrderBtn.textContent = "";
+        const spinner = document.createElement("span");
+        spinner.className = "spinner-inline";
+        const label = document.createElement("span");
+        label.textContent = "SAVING ORDER...";
+        dom.whatsappOrderBtn.appendChild(spinner);
+        dom.whatsappOrderBtn.appendChild(label);
+      } else {
+        dom.whatsappOrderBtn.textContent = "";
+        dom.whatsappOrderBtn.appendChild(
+          createSvgIcon([
+            {
+              tag: "path",
+              attrs: {
+                d: "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              }
+            }
+          ], 18)
+        );
+        const span = document.createElement("span");
+        span.textContent = "ORDER THROUGH WHATSAPP";
+        dom.whatsappOrderBtn.appendChild(span);
+      }
+    }
+
+    async function rollbackStock(productId, qty) {
+      try {
+        const stockRef = ref(database, `products/${productId}/stock`);
+        await runTransaction(stockRef, (currentStock) => {
+          const cur = toNonNegativeInt(currentStock, 0);
+          return cur + qty;
+        });
+      } catch (_err) {
+        // Logged silently; security rules & backend reconcile if offline
+      }
+    }
+
+    async function rollbackVoucherUsage(voucherCode) {
+      if (!voucherCode) return;
+      try {
+        const usedRef = ref(database, `vouchers/${voucherCode}/usedCount`);
+        await runTransaction(usedRef, (currentUsed) => {
+          const cur = toNonNegativeInt(currentUsed, 0);
+          return cur > 0 ? cur - 1 : 0;
+        });
+      } catch (_err) {
+        // Safe best-effort rollback
+      }
+    }
+
+    function buildWhatsappOrderMessage(order) {
+      const dateFormatted = new Date().toLocaleString("en-GB", {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      return [
+        "RBR POLTI HOUSE – NEW ORDER",
+        "",
+        `Order ID: ${order.orderId}`,
+        `Customer Name: ${order.customerName}`,
+        `Mobile Number: ${order.customerPhone}`,
+        `Barisal Area: ${order.customerArea}`,
+        `Full Address: ${order.fullAddress}`,
+        `Distance from Notun Bazar: ${order.distanceFromNotunBazar}`,
+        "",
+        `Product Name: ${order.productName}`,
+        `Product ID: ${order.productId}`,
+        `Quantity: ${order.quantity}`,
+        `Unit Price: ${formatBDT(order.unitPrice)}`,
+        `Subtotal: ${formatBDT(order.subtotal)}`,
+        `Voucher Code: ${order.voucherCode || "None"}`,
+        `Discount: ${formatBDT(order.discount)}`,
+        `Final Total: ${formatBDT(order.finalTotal)}`,
+        `Order Date: ${dateFormatted}`,
+        `Confirmation Method: ${order.confirmationMethod}`
+      ].join("\n");
+    }
+
+    async function handleOrderSubmission(method) {
+      if (state.isSubmitting) return;
+      if (!state.product) {
+        showToast("Unavailable", "Product is not available for ordering.", "error");
+        return;
+      }
+
+      if (!navigator.onLine) {
+        showToast("Offline", "You are offline. Please reconnect to submit your order.", "error");
+        return;
+      }
+
+      const validation = validateOrderForm(true);
+      if (!validation.valid) {
+        showToast("Check Form Fields", "Please complete all required order fields correctly.", "error");
+        return;
+      }
+
+      const requestedQty = state.quantity;
+      if (requestedQty < 1) {
+        showToast("Invalid Quantity", "Please select at least 1 unit.", "error");
+        return;
+      }
+
+      setSubmittingState(true, method);
+
+      let stockDeducted = false;
+      let voucherIncrementedCode = "";
+
+      try {
+        // 1. Revalidate authoritative product price, published status & stock from Firebase
+        const productRef = ref(database, `products/${state.productId}`);
+        const freshProdSnap = await get(productRef);
+
+        if (!freshProdSnap.exists()) {
+          showUnavailableState(
+            "Product No Longer Available",
+            "This product has been removed from our catalog."
+          );
+          return;
+        }
+
+        const freshProduct = normalizeProduct(state.productId, freshProdSnap.val());
+        if (!freshProduct) {
+          showUnavailableState(
+            "Product Unavailable",
+            "This product is currently unpublished or unavailable."
+          );
+          return;
+        }
+
+        if (freshProduct.stock < requestedQty) {
+          renderProductDetails(freshProduct);
+          showToast(
+            "Insufficient Stock",
+            freshProduct.stock === 0
+              ? "Sorry, this product just went out of stock."
+              : `Only ${freshProduct.stock} unit(s) remain in stock. Quantity adjusted.`,
+            "error"
+          );
+          return;
+        }
+
+        // Compute authoritative subtotal from database prices (never browser state)
+        const authoritativeUnitPrice = freshProduct.salePrice;
+        const authoritativeSubtotal = roundMoney(authoritativeUnitPrice * requestedQty);
+
+        // 2. Revalidate voucher fresh from Firebase if applied
+        let authoritativeVoucherCode = "";
+        let authoritativeDiscount = 0;
+
+        if (state.appliedVoucher && state.appliedVoucher.code) {
+          const codeKey = state.appliedVoucher.code;
+          const vSnap = await get(ref(database, `vouchers/${codeKey}`));
+          const vCheck = evaluateVoucher(vSnap.exists() ? vSnap.val() : null, codeKey, authoritativeSubtotal);
+
+          if (!vCheck.valid) {
+            state.appliedVoucher = null;
+            dom.removeVoucherBtn.classList.remove("is-visible");
+            setVoucherFeedback(vCheck.reason, "error");
+            updatePriceAndSummaryUI();
+            showToast("Voucher Invalid", vCheck.reason, "error");
+            return;
+          }
+
+          authoritativeVoucherCode = vCheck.voucher.code;
+          authoritativeDiscount = vCheck.discountAmount;
+        }
+
+        const authoritativeFinalTotal = roundMoney(
+          Math.max(0, authoritativeSubtotal - authoritativeDiscount)
+        );
+
+        // 3. Atomic Firebase transaction to deduct stock and prevent overselling
+        const stockRef = ref(database, `products/${state.productId}/stock`);
+        const stockTxResult = await runTransaction(stockRef, (currentStock) => {
+          const cur = toNonNegativeInt(currentStock, 0);
+          if (cur < requestedQty) {
+            return; // Abort transaction
+          }
+          return cur - requestedQty;
+        });
+
+        if (!stockTxResult.committed) {
+          showToast(
+            "Stock Updated",
+            "Stock changed while placing your order. Please review available quantity and try again.",
+            "error"
+          );
+          return;
+        }
+        stockDeducted = true;
+
+        // 4. Atomic Firebase transaction to increment voucher usage (only after stock succeeded)
+        if (authoritativeVoucherCode) {
+          const voucherNodeRef = ref(database, `vouchers/${authoritativeVoucherCode}`);
+          const voucherTxResult = await runTransaction(voucherNodeRef, (currentVoucher) => {
+            if (!currentVoucher || typeof currentVoucher !== "object") return;
+            if (currentVoucher.active !== true) return;
+            const expiry = Number(currentVoucher.expiryDate);
+            if (Number.isFinite(expiry) && expiry > 0 && Date.now() > expiry) return;
+            const maxUses = toNonNegativeInt(currentVoucher.maxUses, 0);
+            const usedCount = toNonNegativeInt(currentVoucher.usedCount, 0);
+            if (maxUses > 0 && usedCount >= maxUses) return;
+
+            return {
+              ...currentVoucher,
+              usedCount: usedCount + 1
+            };
+          });
+
+          if (!voucherTxResult.committed) {
+            await rollbackStock(state.productId, requestedQty);
+            stockDeducted = false;
+            showToast(
+              "Voucher Unavailable",
+              `Voucher "${authoritativeVoucherCode}" just reached its usage limit or expired.`,
+              "error"
+            );
+            return;
+          }
+          voucherIncrementedCode = authoritativeVoucherCode;
+        }
+
+        // 5. Generate unique Firebase order ID using push() (never overwrites existing orders)
+        const ordersListRef = ref(database, "orders");
+        const newOrderRef = push(ordersListRef);
+        const uniqueOrderId = newOrderRef.key;
+
+        if (!uniqueOrderId) {
+          throw new Error("Could not generate a unique order ID.");
+        }
+
+        const orderPayload = {
+          orderId: uniqueOrderId,
+          customerName: validation.data.customerName,
+          customerPhone: validation.data.customerPhone,
+          customerArea: validation.data.customerArea,
+          fullAddress: validation.data.fullAddress,
+          distanceFromNotunBazar: validation.data.distanceFromNotunBazar,
+          productId: freshProduct.id,
+          productName: freshProduct.name,
+          productImage: freshProduct.image,
+          quantity: requestedQty,
+          unitPrice: authoritativeUnitPrice,
+          subtotal: authoritativeSubtotal,
+          voucherCode: authoritativeVoucherCode,
+          discount: authoritativeDiscount,
+          finalTotal: authoritativeFinalTotal,
+          confirmationMethod: method === "whatsapp" ? "whatsapp" : "call",
+          status: "pending",
+          createdAt: serverTimestamp()
+        };
+
+        // Save order under orders/ORDER_ID/
+        await set(newOrderRef, orderPayload);
+
+        // Also ensure order metadata update consistency if needed (already atomic via set)
+        // Clear applied voucher & reset form gently after successful save
+        state.appliedVoucher = null;
+        dom.voucherCodeInput.value = "";
+        dom.removeVoucherBtn.classList.remove("is-visible");
+        setVoucherFeedback("", "");
+
+        // 6. Handle post-save confirmation presentation
+        handleOrderSuccessPresentation(orderPayload);
+      } catch (err) {
+        // Safe rollback if order write failed after stock/voucher transactions
+        if (voucherIncrementedCode) {
+          await rollbackVoucherUsage(voucherIncrementedCode);
+        }
+        if (stockDeducted) {
+          await rollbackStock(state.productId, requestedQty);
+        }
+
+        showToast(
+          "Order Submission Failed",
+          err && err.message
+            ? `Could not complete order: ${err.message}`
+            : "An unexpected error occurred while saving your order. No stock was deducted.",
+          "error",
+          5500
+        );
+      } finally {
+        setSubmittingState(false);
+      }
+    }
+
+    function handleOrderSuccessPresentation(order) {
+      dom.successOrderId.textContent = order.orderId;
+      dom.successMethodText.textContent =
+        order.confirmationMethod === "whatsapp" ? "WhatsApp Order" : "Call Confirmation";
+      dom.successModalMessage.textContent = CALL_CONFIRM_SUCCESS_MSG;
+
+      dom.whatsappFallbackBox.classList.remove("is-visible");
+      dom.whatsappManualLink.style.display = "none";
+
+      if (order.confirmationMethod === "whatsapp") {
+        const cleanAdminWa = String(ADMIN_WHATSAPP || "").replace(/[^\d]/g, "");
+        if (!cleanAdminWa) {
+          dom.whatsappFallbackText.textContent =
+            "Your order has been saved securely! Official WhatsApp number is not configured yet, so our team will contact you by phone shortly to confirm your order.";
+          dom.whatsappFallbackBox.classList.add("is-visible");
+        } else {
+          const message = buildWhatsappOrderMessage(order);
+          const waUrl = `https://wa.me/${cleanAdminWa}?text=${encodeURIComponent(message)}`;
+          dom.whatsappManualLink.href = waUrl;
+          dom.whatsappManualLink.style.display = "inline-flex";
+
+          let openedWindow = null;
+          try {
+            openedWindow = window.open(waUrl, "_blank", "noopener,noreferrer");
+          } catch (_openErr) {
+            openedWindow = null;
+          }
+
+          if (!openedWindow) {
+            dom.whatsappFallbackText.textContent =
+              "Your order is saved as pending. If your browser blocked the WhatsApp popup, please tap the button below to send your order details on WhatsApp.";
+          } else {
+            dom.whatsappFallbackText.textContent =
+              "Your order has been saved as pending. WhatsApp was opened so you can share your order summary with our team for confirmation.";
+          }
+          dom.whatsappFallbackBox.classList.add("is-visible");
+        }
+      }
+
+      openSuccessModal();
+    }
+
+    /* ========================================================================
+       11. MODALS (LIGHTBOX & ORDER SUCCESS)
+       ======================================================================== */
+    function openLightbox() {
+      if (!state.product) return;
+      dom.lightboxModal.classList.add("is-open");
+      dom.lightboxModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+    }
+
+    function closeLightbox() {
+      dom.lightboxModal.classList.remove("is-open");
+      dom.lightboxModal.setAttribute("aria-hidden", "true");
+      if (!dom.orderSuccessModal.classList.contains("is-open")) {
+        document.body.classList.remove("no-scroll");
+      }
+    }
+
+    function openSuccessModal() {
+      dom.orderSuccessModal.classList.add("is-open");
+      dom.orderSuccessModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+    }
+
+    function closeSuccessModal() {
+      dom.orderSuccessModal.classList.remove("is-open");
+      dom.orderSuccessModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+    }
+
+    function revealOrderForm() {
+      if (!state.product || state.product.stock <= 0) {
+        showToast("Out of Stock", "This product is currently out of stock.", "error");
+        return;
+      }
+      state.isOrderFormVisible = true;
+      dom.orderSection.classList.add("is-visible");
+      updatePriceAndSummaryUI();
+      dom.orderSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => {
+        dom.customerNameInput.focus({ preventScroll: true });
+      }, 360);
+    }
+
+    /* ========================================================================
+       12. FIREBASE PRODUCT LOADER & REAL-TIME SYNC
+       ======================================================================== */
+    function readProductIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const rawId = params.get("id");
+      if (!rawId) return "";
+      return rawId.trim();
+    }
+
+    function loadProductById() {
+      if (typeof state.unsubscribeProduct === "function") {
+        state.unsubscribeProduct();
+        state.unsubscribeProduct = null;
+      }
+
+      const productId = readProductIdFromUrl();
+      state.productId = productId;
+
+      if (!productId || /[.#$[\]/]/.test(productId)) {
+        showUnavailableState(
+          "Product Not Available",
+          "No valid product ID was provided in the URL. Please select a product from the RBR POLTI HOUSE homepage."
+        );
+        return;
+      }
+
+      dom.loadingSection.style.display = "block";
+      dom.unavailableSection.style.display = "none";
+      dom.productDetailsSection.style.display = "none";
+
+      const productRef = ref(database, `products/${productId}`);
+
+      state.unsubscribeProduct = onValue(
+        productRef,
+        (snapshot) => {
+          if (!snapshot.exists()) {
+            showUnavailableState(
+              "Product Not Found",
+              "This product may have been removed or is no longer listed in RBR POLTI HOUSE."
+            );
+            return;
+          }
+
+          const normalized = normalizeProduct(productId, snapshot.val());
+          if (!normalized) {
+            showUnavailableState(
+              "Product Unavailable",
+              "This product is currently unpublished or temporarily unavailable."
+            );
+            return;
+          }
+
+          renderProductDetails(normalized);
+        },
+        (error) => {
+          showUnavailableState(
+            "Unable to Load Product",
+            error && error.message
+              ? `Database connection error: ${error.message}`
+              : "Could not connect to the live database. Please check your internet connection and retry."
+          );
+        }
+      );
+    }
+
+    /* ========================================================================
+       13. NETWORK & AUTH OBSERVATION + EVENT BINDINGS
+       ======================================================================== */
+    function initNetworkAndAuthListeners() {
+      const syncOnlineStatus = () => {
+        dom.networkBanner.classList.toggle("is-visible", !navigator.onLine);
+      };
+
+      window.addEventListener("online", () => {
+        syncOnlineStatus();
+        showToast("Back Online", "Internet connection restored.", "success");
+      });
+
+      window.addEventListener("offline", () => {
+        syncOnlineStatus();
+        showToast("Offline", "You are currently offline.", "error");
+      });
+
+      syncOnlineStatus();
+
+      onAuthStateChanged(auth, (user) => {
+        state.currentUser = user || null;
+      });
+    }
+
+    function bindEventListeners() {
+      dom.productMainImg.addEventListener("error", () => {
+        if (dom.productMainImg.src !== FALLBACK_PRODUCT_SVG) {
+          dom.productMainImg.src = FALLBACK_PRODUCT_SVG;
+          dom.lightboxImg.src = FALLBACK_PRODUCT_SVG;
+        }
+      });
+
+      dom.summaryThumbImg.addEventListener("error", () => {
+        if (dom.summaryThumbImg.src !== FALLBACK_PRODUCT_SVG) {
+          dom.summaryThumbImg.src = FALLBACK_PRODUCT_SVG;
+        }
+      });
+
+      // Image zoom modal
+      dom.productImageFrame.addEventListener("click", openLightbox);
+      dom.productImageFrame.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox();
+        }
+      });
+      dom.closeLightboxBtn.addEventListener("click", closeLightbox);
+      dom.lightboxModal.addEventListener("click", (e) => {
+        if (e.target === dom.lightboxModal) closeLightbox();
+      });
+
+      // Quantity controls
+      dom.qtyDecreaseBtn.addEventListener("click", () => updateQuantity(state.quantity - 1));
+      dom.qtyIncreaseBtn.addEventListener("click", () => updateQuantity(state.quantity + 1));
+      dom.qtyInput.addEventListener("change", () => updateQuantity(dom.qtyInput.value));
+      dom.qtyInput.addEventListener("input", () => {
+        const val = parseInt(dom.qtyInput.value, 10);
+        if (Number.isFinite(val) && val >= 1 && state.product) {
+          const clamped = Math.min(val, state.product.stock);
+          state.quantity = clamped;
+          dom.qtyDecreaseBtn.disabled = clamped <= 1;
+          dom.qtyIncreaseBtn.disabled = clamped >= state.product.stock;
+          updatePriceAndSummaryUI();
+        }
+      });
+
+      // Voucher actions
+      dom.applyVoucherBtn.addEventListener("click", handleApplyVoucher);
+      dom.voucherCodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleApplyVoucher();
+        }
+      });
+      dom.removeVoucherBtn.addEventListener("click", handleRemoveVoucher);
+
+      // Buy Now reveal
+      dom.buyNowRevealBtn.addEventListener("click", revealOrderForm);
+      dom.stickyBuyNowBtn.addEventListener("click", revealOrderForm);
+
+      // Live Order Summary & Field Validation Listeners
+      [
+        dom.customerNameInput,
+        dom.customerPhoneInput,
+        dom.customerAreaInput,
+        dom.customDistanceInput,
+        dom.fullAddressInput
+      ].forEach((input) => {
+        input.addEventListener("input", () => {
+          updatePriceAndSummaryUI();
+          if (input.classList.contains("is-invalid")) {
+            validateOrderForm(false);
+          }
+        });
+      });
+
+      dom.distanceSelect.addEventListener("change", () => {
+        const isOther = dom.distanceSelect.value === "Other";
+        dom.customDistanceWrap.classList.toggle("is-visible", isOther);
+        if (isOther) {
+          dom.customDistanceInput.focus();
+        }
+        updatePriceAndSummaryUI();
+        if (dom.distanceSelect.classList.contains("is-invalid")) {
+          validateOrderForm(false);
+        }
+      });
+
+      // Order confirmation buttons
+      dom.callConfirmBtn.addEventListener("click", () => handleOrderSubmission("call"));
+      dom.whatsappOrderBtn.addEventListener("click", () => handleOrderSubmission("whatsapp"));
+
+      // Success modal close
+      dom.closeSuccessModalBtn.addEventListener("click", closeSuccessModal);
+      dom.successModalCloseBtn.addEventListener("click", closeSuccessModal);
+      dom.orderSuccessModal.addEventListener("click", (e) => {
+        if (e.target === dom.orderSuccessModal) closeSuccessModal();
+      });
+
+      // Retry button
+      dom.retryLoadBtn.addEventListener("click", loadProductById);
+
+      // Escape key closes modals
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLightbox();
+          closeSuccessModal();
+        }
+      });
+    }
+
+    function initPage() {
+      dom.copyrightYear.textContent = String(new Date().getFullYear());
+      initNetworkAndAuthListeners();
+      bindEventListeners();
+      loadProductById();
+    }
+
+    initPage();
+  </script>
 </body>
 </html>
